@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One maintenance window, three different sites | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/multi-site-briefing/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/multi-site-briefing/">
+<meta property="og:title" content="One maintenance window, three different sites">
+<meta property="og:description" content="Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/07.webp">
+<meta property="og:image:alt" content="Transformers at an electrical substation at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One maintenance window, three different sites">
+<meta name="twitter:description" content="Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/07.webp">
+<meta name="twitter:image:alt" content="Transformers at an electrical substation at dusk">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/multi-site-briefing/", "mainEntityOfPage": "https://rddagency.github.io/blog/multi-site-briefing/", "headline": "One maintenance window, three different sites", "name": "One maintenance window, three different sites", "description": "Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.", "image": ["https://rddagency.github.io/assets/journal/07.webp", "https://rddagency.github.io/assets/journal/detail-14.webp", "https://rddagency.github.io/assets/journal/detail-15.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Energy", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 577}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-7" style="--ink:#ffd288"><section class="feature landscape" data-issue="7"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Energy</small><h1>One maintenance window, three different sites</h1><p>Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/07.webp" alt="Transformers at an electrical substation at dusk" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">A central operations team receives two similar reports within minutes. Both facilities use the same maintenance supplier. A third location says it has seen nothing unusual. How much can headquarters infer from those three messages?</p><h2>Put the clocks on the same page</h2><p>Start with the observation time, its time zone and the time the report reached the coordination team. A delayed report can make unrelated events appear simultaneous. Keep the original local timestamp alongside any common time used for comparison.</p><h2>Describe conditions before comparing outcomes</h2><p>In this example, the first site has authorized work in progress. The second is operating normally. The third has yet to confirm whether it receives the relevant monitoring records. Include those differences in the briefing before proposing a common explanation.</p><p>A useful line for the third location would be “No observation reported as of 18:20 UTC. Visibility for the relevant period remains unconfirmed.” That sentence makes the limits of the evidence easy to see.</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; How a reporting delay changes the story</a><a href="#chapter-2">02 &nbsp; Ask what the supplier has in common</a><a href="#chapter-3">03 &nbsp; Keep the original wording available</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="31" data-model="grid" data-tone="ffd288" data-shape="grid">
+ <canvas tabindex="0" aria-label="Interactive grid model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">Site comparison log</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-A"><h2 id="chapter-1">How a reporting delay changes the story</h2><p>Imagine that headquarters receives a message from Cedar at 18:02 UTC and another from Ridge at 18:04. Their arrival times differ by two minutes. The Cedar team first recorded its observation at 17:10. Ridge first recorded its own at 18:01. The observations are 51 minutes apart.</p><p>A briefing that preserves only the arrival times tells an attractive but misleading story about simultaneity. A briefing that preserves both times gives the coordination team a better question. What accounts for the 52 minutes between Cedar’s observation and its report?</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="Site comparison log"><div role="row"><span role="columnheader" data-key="Location">Location</span><span role="columnheader" data-key="Observation in UTC">Observation in UTC</span><span role="columnheader" data-key="Report received in UTC">Report received in UTC</span></div><div role="row"><span role="cell" data-key="Location">Cedar</span><span role="cell" data-key="Observation in UTC">17:10 during approved work</span><span role="cell" data-key="Report received in UTC">18:02 after local review</span></div><div role="row"><span role="cell" data-key="Location">Ridge</span><span role="cell" data-key="Observation in UTC">18:01 during routine operations</span><span role="cell" data-key="Report received in UTC">18:04 by the duty lead</span></div><div role="row"><span role="cell" data-key="Location">Harbour</span><span role="cell" data-key="Observation in UTC">Observation time unavailable</span><span role="cell" data-key="Report received in UTC">18:20 status report only</span></div></div></div><div class="piece piece-I"><figure><img src="../../assets/journal/detail-14.webp" width="752" height="496" loading="lazy" decoding="async" alt="Two engineers reviewing a maintenance plan in a control room"></figure></div><div class="piece piece-B"><h2 id="chapter-2">Ask what the supplier has in common</h2><p>A single supplier name can cover several contracts. Cedar may receive on-site maintenance, while Ridge receives a reporting service from a separate division. Harbour might own equipment from the same manufacturer under a different support arrangement.</p><p>Give the contract owner one concrete task. Identify the service covered at each location and the contact responsible for answering questions about it. Record the date the information was confirmed. Leave any disputed relationship open until the appropriate site representative can check it.</p></div><div class="piece piece-C"><h2 id="chapter-3">Keep the original wording available</h2><p>Try a short editing exercise. Hand a colleague the three fictional reports and ask them to prepare a two-sentence executive summary. Then read the summary back to the site representatives. Ask each person what a reader might infer incorrectly about their facility.</p><p>For example, “Two facilities reported an issue during maintenance” places both sites inside a maintenance window. Only Cedar confirmed that condition. A more faithful version says that two facilities reported similar observations and that one had authorized work under way.</p></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-15.webp" width="752" height="496" loading="lazy" decoding="async" alt="Wind turbines across separate mountain ridges at sunrise"></figure></div><div class="piece piece-Q"><blockquote>Before ending the call, ask each site lead to name the next fact they expect to confirm. Record the answers alongside the agreed update times so headquarters knows what to ask on the next call.</blockquote></div></div></div><div class="closing"><h2>Preserve local authority</h2><p>The purpose of the coordination call is to establish a shared picture. Equipment and operational decisions remain with authorized site personnel under local safety and engineering procedures. Record which local lead will report back and when.</p><h2>What to carry into the review</h2><p>After the exercise, compare the original site messages with the central summary. Highlight any conditions that disappeared in translation. A reusable briefing format should preserve uncertainty, timing and accountability even when several facilities report at once.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://www.nist.gov/cyberframework" rel="external">NIST Cybersecurity Framework ↗</a></div>
+ <a class="btn outline" href="../../industries/energy/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../release-evidence/">Next article &nbsp; / &nbsp; What belongs in a release security decision? →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

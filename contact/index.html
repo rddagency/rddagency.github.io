@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Request a Cybersecurity Assessment | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/transition.css">
     <meta
       name="description"
       content="Request a scoped security assessment or quote. Find direct contacts for enterprise enquiries, government projects and active incident response."
@@ -87,11 +106,29 @@
       }
     </script>
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <script defer src="../assets/js/app.js"></script>
     <script defer src="../assets/vendor/three.min.js"></script>
-    <script defer src="../assets/js/scene.js"></script>
-  </head>
+<script defer src="../assets/vendor/gsap.min.js"></script>
+<script defer src="../assets/js/transition.js"></script>
+<script defer src="../assets/js/app.js"></script>
+    
+    <script defer src="../assets/js/studio.js"></script>
+<script defer src="../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../assets/css/depth.css"><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/js/objects.js"></script><script defer src="../assets/js/depth.js"></script><link rel="stylesheet" href="../assets/css/field.css">
+<script defer src="../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../assets/css/orbit.css">
+<link rel="stylesheet" href="../assets/css/journal.css">
+</head>
   <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../">
@@ -127,6 +164,7 @@
           <a href="../case-studies/">Case Studies</a>
           <a href="../pricing/">Pricing</a>
           <a href="../about/">About Us</a>
+          <a href="../blog/">Blog</a>
           <a class="mobileContact" href="../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../services/incident-response/">
@@ -143,35 +181,29 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="inbox" style="--ink:#78e3ee">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="4">
-            <canvas
+          <div class="scene" data-model="dish" data-art="21" data-tone="78e3ee" data-shape="beam">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D dish model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
           <div class="lead">
             <small>Contact us</small>
-            <h1>
-              Request an assessment
-              <em>.</em>
-            </h1>
-            <p>
-              Tell us what you need to protect and when you need to start. For a suspected breach, contact
-              incident response directly.
-            </p>
+            <h1>Contact RDD Agency<em>.</em></h1>
+            <p>For planned work, prepare a short email here. You can review it in your mail app before sending. If an incident is unfolding, use the urgent response contact below.</p><div class="directory-links"><a href="#part-1"><span>01</span>Prepare an email <i aria-hidden="true">↘</i></a></div>
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="mail" id="part-1">
         <div class="wrap split">
-          <form id="contact">
+          <form id="contact"><h2>Project enquiry</h2>
             <label>
               Your name
               <input name="person" autocomplete="name" required maxlength="80" />
@@ -229,7 +261,17 @@
           </aside>
         </div>
       </section>
-    </main>
+    <div class="field" data-model="antenna" id="story" style="--tone:#78e3ee" data-form="beam" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 21<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Enquiry preparation</div><h2 id="field-title">What belongs in your first email?</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>The reason for writing</summary><p>A sentence about the business event is enough to begin. For example, “We are moving two customer applications to a shared platform and need a review before the autumn launch.”</p></details>
+<details><summary><span>02</span>Timing and availability</summary><p>Give a target date, time zone and a safe way to reach you. If several teams need to attend, mention which roles are available for an initial call.</p></details>
+<details><summary><span>03</span>Information to keep private</summary><p>Leave out passwords, customer records, internal addresses and incident files. Arrange an approved channel with the team before sharing sensitive material.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+</main>
     <footer>
       <div class="wrap foot">
         <div>
@@ -266,6 +308,7 @@
           <a href="../guides/">Planning Guides</a>
           <a href="../our-approach/">Our Approach</a>
           <a href="../about/">About Us</a>
+          <a href="../blog/">Blog</a>
           <a href="../industries/">Industries</a>
           <a href="../case-studies/">Case Studies</a>
           <a href="../pricing/">Pricing</a>

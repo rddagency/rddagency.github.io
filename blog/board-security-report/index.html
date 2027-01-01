@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A board security report built around one decision | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/board-security-report/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/board-security-report/">
+<meta property="og:title" content="A board security report built around one decision">
+<meta property="og:description" content="Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/09.webp">
+<meta property="og:image:alt" content="An open report and steel pen in a dark boardroom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A board security report built around one decision">
+<meta name="twitter:description" content="Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/09.webp">
+<meta name="twitter:image:alt" content="An open report and steel pen in a dark boardroom">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/board-security-report/", "mainEntityOfPage": "https://rddagency.github.io/blog/board-security-report/", "headline": "A board security report built around one decision", "name": "A board security report built around one decision", "description": "Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.", "image": ["https://rddagency.github.io/assets/journal/09.webp", "https://rddagency.github.io/assets/journal/detail-18.webp", "https://rddagency.github.io/assets/journal/detail-19.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Leadership", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 630}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-9" style="--ink:#f4d0a6"><section class="feature memo" data-issue="9"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Leadership</small><h1>A board security report built around one decision</h1><p>Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/09.webp" alt="An open report and steel pen in a dark boardroom" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">A slide shows 18,000 alerts, a green availability chart and three overdue projects. The chair asks whether the business should fund weekend coverage. None of the numbers on the slide answers the question.</p><h2>Start with the choice</h2><p>Write the requested decision in one sentence. For example, “Should we fund weekend investigation coverage for the distribution service for the next quarter?” This establishes the business service, the proposed change and the period under review.</p><h2>Choose evidence that could change the answer</h2><p>Take a sample of weekend cases. How many needed a person with authority to act? How long did the team wait for that person? Did the delay affect dispatch, customer communications or recovery work? Separate observed impact from estimates and explain any gaps in the sample.</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; Put a denominator under the headline</a><a href="#chapter-2">02 &nbsp; Compare the cost of equivalent work</a><a href="#chapter-3">03 &nbsp; Give a trial an exit condition</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="33" data-model="chart" data-tone="f4d0a6" data-shape="chart">
+ <canvas tabindex="0" aria-label="Interactive chart model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">The quarterly decision paper</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-I"><figure><img src="../../assets/journal/detail-18.webp" width="752" height="496" loading="lazy" decoding="async" alt="A board meeting overlooking a city skyline"></figure></div><div class="piece piece-A"><h2 id="chapter-1">Put a denominator under the headline</h2><p>Consider a fictional distribution business with 240 weekend alerts over a quarter. Analysts grouped them into 30 cases. Six needed a manager’s decision. Four of those six waited more than an hour for an authorized response. Two coincided with a dispatch delay.</p><p>A paper that leads with 240 alerts invites a discussion about alert volume. A paper that leads with four delayed decisions invites a discussion about who was available. The second framing is closer to the budget question. Keep the other counts in the paper so directors can see how the sample narrows.</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="The quarterly decision paper"><div role="row"><span role="columnheader" data-key="Quarterly sample">Quarterly sample</span><span role="columnheader" data-key="Count">Count</span><span role="columnheader" data-key="What it tells the reader">What it tells the reader</span></div><div role="row"><span role="cell" data-key="Quarterly sample">Weekend alerts</span><span role="cell" data-key="Count">240</span><span role="cell" data-key="What it tells the reader">The volume reaching analysts</span></div><div role="row"><span role="cell" data-key="Quarterly sample">Distinct cases</span><span role="cell" data-key="Count">30</span><span role="cell" data-key="What it tells the reader">The work remaining after grouping</span></div><div role="row"><span role="cell" data-key="Quarterly sample">Cases needing management authority</span><span role="cell" data-key="Count">6</span><span role="cell" data-key="What it tells the reader">How often a decision maker was needed</span></div><div role="row"><span role="cell" data-key="Quarterly sample">Decisions delayed over an hour</span><span role="cell" data-key="Count">4</span><span role="cell" data-key="What it tells the reader">Where the proposed trial might help</span></div></div></div><div class="piece piece-B"><h2 id="chapter-2">Compare the cost of equivalent work</h2><p>For illustration, suppose an internal rota costs 12,000 currency units for a quarter, including cover for absences. An external proposal costs 9,000 and requires an estimated 4,000 of internal time to review escalations. On those assumptions the external option totals 13,000. If the retained work costs only 2,000, the order reverses.</p><p>That small calculation tells the board where better information is worth obtaining. Ask the service owner to explain how they estimated the retained hours and what the provider would deliver on a difficult weekend. Avoid treating the two dispatch delays as proof that faster escalation would have prevented either one.</p></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-19.webp" width="752" height="496" loading="lazy" decoding="async" alt="Two glass columns of unequal height on a reflective desk"></figure></div><div class="piece piece-C"><h2 id="chapter-3">Give a trial an exit condition</h2><p>A trial can reveal that the bottleneck sits somewhere else. Imagine the provider acknowledges every case promptly but still waits for a manager who can authorize a change. The next proposal may need to address decision authority instead of buying more investigation time.</p><p>Write the review question into the minutes. “At the end of the quarter, can the service owner demonstrate a shorter wait for an authorized decision on comparable cases?” If there are too few cases to support a comparison, the report should say so and describe the evidence that is available.</p></div><div class="piece piece-Q"><blockquote>The numbers in this example are illustrative. The useful part of the calculation is the assumption that could reverse the recommendation.</blockquote></div></div></div><div class="closing"><h2>Compare options on the same basis</h2><p>An internal rota and a managed service might both cover Saturday night. One may include investigation while the other covers only initial triage. Compare the hours, responsibilities, internal effort and exclusions for the same quarter. Include the consequence of keeping the current arrangement.</p><h2>Agree on the return date</h2><p>A useful proposal states what the board will see after the trial. The service owner could report the time to acknowledged ownership for urgent cases, the number of unresolved handoffs and one example of a decision made sooner.</p><p>End with the wording you want recorded in the minutes. If the board approves a trial, name the sponsor, the spending limit and the date for the next decision. That gives the following report a clear starting point.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://www.nist.gov/cyberframework" rel="external">NIST Cybersecurity Framework ↗</a></div>
+ <a class="btn outline" href="../../our-approach/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../first-incident-update/">Next article &nbsp; / &nbsp; The first incident update when the cause is unknown →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

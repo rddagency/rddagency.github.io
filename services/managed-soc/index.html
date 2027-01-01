@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Managed SOC and 24/7 Threat Monitoring | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Learn how managed security operations cover alert triage, on-call escalation and monthly reviews. Plan how RDD analysts work with your internal team."
@@ -107,11 +126,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
-  <body>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
+  <body class="detail">
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -147,6 +184,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -163,51 +201,62 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="watch" style="--ink:#38f9bc">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="3">
-            <canvas
+          <div class="scene" data-model="radar" data-art="5" data-tone="38f9bc" data-shape="radar">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D radar model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
-          <div class="lead">
+          <div class="lead"><div class="folio">Continuous coverage</div>
             <small>
               <a href="../../services/">All services</a>
-              / RDD Agency
+              / Managed detection
             </small>
-            <h1>
-              SOC as a Service
-              <em>.</em>
-            </h1>
-            <p>Put analysts on watch around the clock to investigate alerts and coordinate a response.</p>
-            <a class="btn" href="../../contact/?topic=SOC%20as%20a%20Service">Discuss This Service</a>
+            <h1>Managed SOC<em>.</em></h1>
+            <p>Keep alerts moving when your in-house team signs off. RDD analysts review activity, investigate context and route urgent decisions to the person you nominate for each service.</p>
+            <div class="actions">
+              <a class="btn" href="../../contact/?topic=SOC%20as%20a%20Service">Discuss coverage</a>
+              <a class="btn outline" href="#deliverables">View deliverables</a>
+            </div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="jump">
         <div class="wrap">
-          <small></small>
-          <h2>When to call us</h2>
+          <a href="#overview">Overview</a>
+          <a href="#scope">Scope</a>
+          <a href="#priorities">Planning</a>
+          <a href="#deliverables">Deliverables</a>
+          <a href="#sample">Example</a>
+          <a href="#questions">FAQs</a>
+          <a href="#prepare">Checklist</a>
+        </div>
+      </div>
+      <section data-layout="schedule" id="overview">
+        <div class="wrap">
+          <small>Shift change</small>
+          <h2>Where does the queue build up?</h2>
           <p>You have alert queues that grow overnight or several monitoring tools with no single owner.</p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Scope</h3>
             <div>
               Map critical services, log sources and on-call contacts. Define who can approve containment.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Delivery</h3>
             <div>
               Analysts review alerts, connect related events and escalate incidents with supporting evidence.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Review</h3>
             <div>
               Review recurring alerts and coverage gaps with your lead analyst and refine monitoring rules.
@@ -215,25 +264,25 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="steps" id="scope">
         <div class="wrap">
-          <small>In detail</small>
-          <h2>What the review covers</h2>
-          <div class="row">
+          <small>Service coverage</small>
+          <h2>Monitoring and case ownership</h2>
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Coverage inventory</h3>
             <div>
               For every critical service, record the log source, the person who owns it and the person to call
               outside business hours.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Escalation rules</h3>
             <div>
               Define which events require an immediate call and which can wait for a ticket. Record who may
               approve disruptive action and who acts as backup.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Service review</h3>
             <div>
               Review recurring alerts, sources that stopped reporting and cases that required repeated
@@ -242,23 +291,103 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="portfolio" id="priorities">
         <div class="wrap">
-          <h2>What you receive</h2>
+          <small>Planning</small>
+          <h2>How should we divide the work?</h2>
+          <div class="grid">
+            <article>
+              <h3>Continuous coverage</h3>
+              <p>
+                For a lean internal team, identify which alerts analysts should investigate independently and
+                which decisions always need customer approval.
+              </p>
+            </article>
+            <article>
+              <h3>After-hours support</h3>
+              <p>
+                If your team covers business hours, agree on the handover time, outstanding case format and
+                who acknowledges urgent issues overnight.
+              </p>
+            </article>
+            <article>
+              <h3>Shared operations</h3>
+              <p>
+                When internal and external analysts use different systems, select the authoritative case
+                record. Agree on how both teams will see status changes and closure decisions.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <div class="field" data-model="console" id="story" style="--tone:#38f9bc" data-form="radar" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 05<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Shift change</div><h2 id="field-title">A case is still open at midnight</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Leave a usable record</summary><p>The outgoing analyst records the affected service, the last confirmed observation and what remains uncertain. A link to a busy dashboard gives the next shift too little context.</p></details>
+<details><summary><span>02</span>Confirm acceptance</summary><p>Assign a person to the next check and specify when it is due. If the receiving team cannot access the case, the handoff stays open until someone accepts it through an agreed channel.</p></details>
+<details><summary><span>03</span>Measure the delay</summary><p>At the next service review, separate time spent investigating from time spent waiting for a reply. The first may call for better context. The second may call for a new escalation route.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+<section data-layout="report" id="deliverables">
+        <div class="wrap">
+          <small>Deliverables</small>
+          <h2>Coverage records and case reports</h2>
           <div class="grid">
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Agreed monitoring coverage</h3>
+              <p>
+                A source inventory showing what is connected, what is still being onboarded and who is
+                responsible when reporting stops.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Incident records and escalation history</h3>
+              <p>
+                A case history covering alert context, analyst judgment, the customer contact reached and the
+                next agreed action.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Monthly intelligence digest</h3>
+              <p>
+                A leadership summary of relevant threats, recurring alert patterns and the coverage changes
+                proposed for the next review.
+              </p>
             </article>
           </div>
+        </div>
+      </section>
+      <section data-layout="evidence" id="sample">
+        <div class="wrap">
+          <small>Source inventory example</small>
+          <h2>Monthly coverage review</h2>
+          <p>
+            A new business unit was added to the service, but two of its systems have no confirmed reporting
+            history.
+          </p>
+          <div class="row">
+            <h3>Source inventory</h3>
+            <div>
+              List expected sources, last confirmed activity and the owner responsible for validating each
+              connection. Track exceptions separately from confirmed coverage.
+            </div>
+          </div>
+          <div class="row">
+            <h3>Coverage decision</h3>
+            <div>Does every gap have an owner and a review date?</div>
+          </div>
+          <a class="btn outline" href="../../guides/managed-soc/">Open planning worksheet</a>
+        </div>
+      </section>
+      <section data-layout="answers" id="questions">
+        <div class="wrap">
+          <small>Questions about shift change</small>
+          <h2>Staffing, tools and escalation</h2>
           <details class="faq">
             <summary>
               Can we keep our internal operations team?
@@ -283,29 +412,57 @@
               escalation with your duty team before adding further sources.
             </p>
           </details>
-          <a class="btn" href="../../contact/?topic=SOC%20as%20a%20Service">Discuss This Service</a>
+          <details class="faq">
+            <summary>
+              What happens when a log source stops reporting?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Specify the expected reporting interval and the owner of the connection during onboarding.
+              Record a missed interval as a coverage issue so that a quiet feed cannot be mistaken for a quiet
+              environment.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>
+              How should we compare service levels?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Separate the time to acknowledge an alert from the time to investigate, notify and resolve it.
+              Ask which clock each commitment uses and what happens while a decision awaits customer approval.
+            </p>
+          </details>
         </div>
       </section>
-      <section>
+      <section data-layout="worksheet" id="prepare">
         <div class="wrap">
-          <small>Illustrative deliverable</small>
-          <h2>Monthly coverage review</h2>
-          <p>
-            A new business unit was added to the service, but two of its systems have no confirmed reporting
-            history.
-          </p>
-          <div class="row">
-            <h3>What to document</h3>
-            <div>
-              List expected sources, last confirmed activity and the owner responsible for validating each
-              connection. Track exceptions separately from confirmed coverage.
-            </div>
+          <small>Preparation</small>
+          <h2>Map the duty roster</h2>
+          <p>List monitored services and any shifts that currently have no assigned analyst. Print your selections before reloading.</p>
+          <div class="checklist">
+            <label>
+              <input type="checkbox" />
+              List the services that require overnight coverage.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Identify existing monitoring tools and ownership.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Confirm primary and backup on-call contacts.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Document who can approve a disruptive action.
+            </label>
+            <output aria-live="polite">0 of 4 ready</output>
           </div>
-          <div class="row">
-            <h3>Decision to close</h3>
-            <div>Does every gap have an owner and a review date?</div>
+          <div class="actions">
+            <a class="btn" href="../../contact/?topic=SOC%20as%20a%20Service">Discuss coverage</a>
+            <button class="btn outline" data-print>Print checklist</button>
           </div>
-          <a class="btn outline" href="../../guides/managed-soc/">Open planning worksheet</a>
         </div>
       </section>
     </main>
@@ -345,6 +502,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Draw a supplier map that explains an outage | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/supplier-dependency-map/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/supplier-dependency-map/">
+<meta property="og:title" content="Draw a supplier map that explains an outage">
+<meta property="og:description" content="Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/03.webp">
+<meta property="og:image:alt" content="A metal bridge connecting two circuit boards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Draw a supplier map that explains an outage">
+<meta name="twitter:description" content="Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/03.webp">
+<meta name="twitter:image:alt" content="A metal bridge connecting two circuit boards">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/supplier-dependency-map/", "mainEntityOfPage": "https://rddagency.github.io/blog/supplier-dependency-map/", "headline": "Draw a supplier map that explains an outage", "name": "Draw a supplier map that explains an outage", "description": "Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.", "image": ["https://rddagency.github.io/assets/journal/03.webp", "https://rddagency.github.io/assets/journal/detail-06.webp", "https://rddagency.github.io/assets/journal/detail-07.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Supply chain", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 644}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-3" style="--ink:#bbd6ff"><section class="feature crossings" data-issue="3"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Supply chain</small><h1>Draw a supplier map that explains an outage</h1><p>Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/03.webp" alt="A metal bridge connecting two circuit boards" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">A procurement register lists the companies you pay. During an outage, a different question matters. Which customer promises depend on each of those companies today?</p><h2>Follow one transaction</h2><p>Take a delivery booking. A customer chooses a time, the warehouse reserves capacity, and a messaging provider sends a confirmation. Draw those three steps in order. Under each step, write the internal owner and any provider required for it to finish.</p><p>The messaging provider might look like a minor line on the invoice. If warehouse staff rely on a confirmation reference to admit drivers, the provider also affects the loading bay. The dependency only becomes visible when someone follows the work beyond the purchase screen.</p><h2>Look for shared dependencies</h2><p>Now draw a second journey, such as a customer changing a delivery time. Mark any provider used in both journeys. Two apparent alternatives can depend on the same underlying service. Ask the owners what evidence supports their assumption of independence.</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; Walk the map in the opposite direction</a><a href="#chapter-2">02 &nbsp; Find the point where two routes become one</a><a href="#chapter-3">03 &nbsp; Turn a diagram into a short exercise</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="27" data-model="bridge" data-tone="bbd6ff" data-shape="bridge">
+ <canvas tabindex="0" aria-label="Interactive bridge model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">From booking to delivery</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-A"><h2 id="chapter-1">Walk the map in the opposite direction</h2><p>Start at the loading bay with a driver who has no confirmation code. Ask the supervisor what evidence normally allows a vehicle to enter. The answer may include a reservation number, a warehouse roster and a call to dispatch. Work backwards until someone can explain where each piece of information originates.</p><p>This reverse walkthrough often reveals a dependency that a product diagram misses. The booking system can accept a reservation while a separate export prepares the roster. If the export runs only once an hour, the team may have a time problem even when every supplier is available.</p></div><div class="piece piece-I"><figure><img src="../../assets/journal/detail-06.webp" width="752" height="496" loading="lazy" decoding="async" alt="Parcels moving along a warehouse conveyor system"></figure></div><div class="piece piece-B"><h2 id="chapter-2">Find the point where two routes become one</h2><p>The operations lead offers a reassuring detail. A second messaging company can send confirmations if the first is unavailable. Draw two arrows from the point where the booking is created. Ask who supplies the destination list to each company.</p><p>In the example, both companies read the same hourly export. They provide a choice of delivery channels, but a delayed file can affect both. The next useful conversation is with the owner of the export. What evidence would tell dispatch when the list was last complete?</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="From booking to delivery"><div role="row"><span role="columnheader" data-key="Handoff">Handoff</span><span role="columnheader" data-key="Question for the person receiving it">Question for the person receiving it</span><span role="columnheader" data-key="Evidence to request">Evidence to request</span></div><div role="row"><span role="cell" data-key="Handoff">Booking to capacity</span><span role="cell" data-key="Question for the person receiving it">When does a slot become unavailable to others?</span><span role="cell" data-key="Evidence to request">A sample reservation history</span></div><div role="row"><span role="cell" data-key="Handoff">Capacity to dispatch</span><span role="cell" data-key="Question for the person receiving it">How soon does a new slot appear on the roster?</span><span role="cell" data-key="Evidence to request">The last successful export time</span></div><div role="row"><span role="cell" data-key="Handoff">Dispatch to driver</span><span role="cell" data-key="Question for the person receiving it">Can staff identify a booking without its message?</span><span role="cell" data-key="Evidence to request">A demonstration using an exercise booking</span></div></div></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-07.webp" width="752" height="496" loading="lazy" decoding="async" alt="Two highways meeting at the entrance to a container port"></figure></div><div class="piece piece-C"><h2 id="chapter-3">Turn a diagram into a short exercise</h2><p>Give three colleagues the roles of dispatcher, supplier contact and warehouse supervisor. At the start, the driver has arrived, the customer has a booking reference and the warehouse roster has no entry. Allow each person to consult only the information normally available to their role.</p><p>After ten minutes, ask the group to mark the first step where it needed help from somebody outside the room. Add that person’s role to the map and explain what they could verify. If everyone reached a different conclusion, capture the disputed assumption beside the relevant arrow.</p></div><div class="piece piece-Q"><blockquote>The most useful update to a supplier map may be a single new sentence about when a record becomes visible to the next team.</blockquote></div></div></div><div class="closing"><h2>Attach one question to each uncertain link</h2><p>Instead of asking a supplier whether they are resilient, describe the failure you are trying to understand. “If confirmations are delayed, can our fulfilment team still see which reservations were accepted?” gives the supplier a concrete question and the business owner a way to judge the answer.</p><h2>Keep the map small enough to revisit</h2><p>Put a date and an owner beside the drawing. Revisit it when a contract changes, a product team replaces a provider or an incident reveals a missing step. One accurate customer journey can be more useful in a briefing than a comprehensive diagram nobody maintains.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final" rel="external">NIST supply chain risk management practices ↗</a></div>
+ <a class="btn outline" href="../../services/threat-intelligence/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../restore-rehearsal/">Next article &nbsp; / &nbsp; A restore test should end with a completed task →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

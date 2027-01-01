@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cybersecurity blog | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/transition.css">
+    <meta name="description" content="Explore ten practical notes from RDD Agency on recovery rehearsals, monitoring, access reviews, incident communications and operational resilience.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/">
+<link rel="icon" href="../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rddagency.github.io/blog/">
+<meta property="og:title" content="Cybersecurity blog">
+<meta property="og:description" content="Explore ten practical notes from RDD Agency on recovery rehearsals, monitoring, access reviews, incident communications and operational resilience.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/10.webp">
+<meta property="og:image:alt" content="An illuminated aisle of dark archive shelves">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cybersecurity blog">
+<meta name="twitter:description" content="Explore ten practical notes from RDD Agency on recovery rehearsals, monitoring, access reviews, incident communications and operational resilience.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/10.webp">
+<meta name="twitter:image:alt" content="An illuminated aisle of dark archive shelves">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "url": "https://rddagency.github.io/blog/", "mainEntityOfPage": "https://rddagency.github.io/blog/", "headline": "Cybersecurity blog", "name": "Cybersecurity blog", "description": "Explore ten practical notes from RDD Agency on recovery rehearsals, monitoring, access reviews, incident communications and operational resilience.", "image": "https://rddagency.github.io/assets/journal/10.webp", "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "blogPost": [{"@type": "BlogPosting", "headline": "The first incident update when the cause is unknown", "url": "https://rddagency.github.io/blog/first-incident-update/"}, {"@type": "BlogPosting", "headline": "What the night shift needs from an open case", "url": "https://rddagency.github.io/blog/soc-shift-handover/"}, {"@type": "BlogPosting", "headline": "Give temporary cloud access an ending", "url": "https://rddagency.github.io/blog/temporary-cloud-access/"}, {"@type": "BlogPosting", "headline": "Draw a supplier map that explains an outage", "url": "https://rddagency.github.io/blog/supplier-dependency-map/"}, {"@type": "BlogPosting", "headline": "A restore test should end with a completed task", "url": "https://rddagency.github.io/blog/restore-rehearsal/"}, {"@type": "BlogPosting", "headline": "When two clinics see different appointment lists", "url": "https://rddagency.github.io/blog/clinic-scheduling/"}, {"@type": "BlogPosting", "headline": "A supplier changes bank details before cutoff", "url": "https://rddagency.github.io/blog/payment-change-review/"}, {"@type": "BlogPosting", "headline": "One maintenance window, three different sites", "url": "https://rddagency.github.io/blog/multi-site-briefing/"}, {"@type": "BlogPosting", "headline": "What belongs in a release security decision?", "url": "https://rddagency.github.io/blog/release-evidence/"}, {"@type": "BlogPosting", "headline": "A board security report built around one decision", "url": "https://rddagency.github.io/blog/board-security-report/"}]}</script>
+<link rel="stylesheet" href="../assets/css/style.css" />
+    <script defer src="../assets/vendor/three.min.js"></script>
+<script defer src="../assets/vendor/gsap.min.js"></script>
+<script defer src="../assets/js/transition.js"></script>
+<script defer src="../assets/js/app.js"></script>
+    
+    <script defer src="../assets/js/studio.js"></script>
+<script defer src="../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../assets/css/depth.css"><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/js/objects.js"></script><script defer src="../assets/js/depth.js"></script><link rel="stylesheet" href="../assets/css/field.css">
+<script defer src="../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../assets/css/orbit.css">
+<link rel="stylesheet" href="../assets/css/journal.css">
+</head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../guides/">Planning Guides</a>
+              <a href="../services/">All services</a>
+              <a href="../our-approach/">Our Approach</a>
+              <a href="../services/penetration-testing/">Penetration Testing</a>
+              <a href="../services/red-team/">Red Team Operations</a>
+              <a href="../services/managed-soc/">SOC as a Service</a>
+              <a href="../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../services/incident-response/">Incident Response</a>
+              <a href="../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../industries/">Industries</a>
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../about/">About Us</a>
+          <a href="../blog/" aria-current="page">Blog</a>
+          <a class="mobileContact" href="../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-10" style="--ink:#ff4050"><section class="archive"><div class="wrap"><div><small>RDD Agency &nbsp; / &nbsp; Blog</small><h1>Security in<br> <em>practice.</em></h1><p>Ten field notes for the people who make decisions before, during and after an incident.</p><a class="btn" href="#articles">Browse articles ↓</a></div><div class="scene" data-art="23" data-model="library" data-tone="ff4050" data-shape="library">
+ <canvas tabindex="0" aria-label="Interactive library model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div></div></section>
+<div class="wrap stories" id="articles"><a class="story-card" href="./first-incident-update/"><img src="../assets/journal/00.webp" alt="A stopwatch beside an emergency telephone" width="756" height="500" loading="lazy"><small>Incident response</small><h2>The first incident update when the cause is unknown</h2><p>Write a useful incident briefing before the cause is clear. Separate observations from assumptions, name the next decision and set a time for the next update.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./soc-shift-handover/"><img src="../assets/journal/01.webp" alt="Two analysts changing shifts in a security operations room" width="756" height="500" loading="lazy"><small>Security operations</small><h2>What the night shift needs from an open case</h2><p>Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./temporary-cloud-access/"><img src="../assets/journal/02.webp" alt="A brass key resting on a server shelf" width="756" height="500" loading="lazy"><small>Cloud governance</small><h2>Give temporary cloud access an ending</h2><p>Plan a supplier access review around ownership, expiry and evidence of closure, including what to do when a project changes hands.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./supplier-dependency-map/"><img src="../assets/journal/03.webp" alt="A metal bridge connecting two circuit boards" width="756" height="500" loading="lazy"><small>Supply chain</small><h2>Draw a supplier map that explains an outage</h2><p>Trace one customer transaction across suppliers and identify hidden dependencies, useful evidence and ownership gaps before an outage.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./restore-rehearsal/"><img src="../assets/journal/04.webp" alt="A brushed-steel magnetic archive reel" width="756" height="500" loading="lazy"><small>Recovery</small><h2>A restore test should end with a completed task</h2><p>Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./clinic-scheduling/"><img src="../assets/journal/05.webp" alt="An empty hospital corridor with a medical cart" width="756" height="500" loading="lazy"><small>Healthcare</small><h2>When two clinics see different appointment lists</h2><p>Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./payment-change-review/"><img src="../assets/journal/06.webp" alt="A bank card and invoice under red studio light" width="756" height="500" loading="lazy"><small>Financial services</small><h2>A supplier changes bank details before cutoff</h2><p>Walk through a fictional payment exception and see how treasury, procurement and finance can preserve a clear record under deadline pressure.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./multi-site-briefing/"><img src="../assets/journal/07.webp" alt="Transformers at an electrical substation at dusk" width="756" height="500" loading="lazy"><small>Energy</small><h2>One maintenance window, three different sites</h2><p>Build a multi-site security briefing that preserves local context, compares observations fairly and makes uncertainty visible to central operations.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./release-evidence/"><img src="../assets/journal/08.webp" alt="A chrome switch with a red safety cover" width="756" height="500" loading="lazy"><small>Application security</small><h2>What belongs in a release security decision?</h2><p>Prepare a launch record that connects a customer journey, the tested build, outstanding findings and the person responsible for the decision.</p><span>Read article ↗</span></a>
+<a class="story-card" href="./board-security-report/"><img src="../assets/journal/09.webp" alt="An open report and steel pen in a dark boardroom" width="756" height="500" loading="lazy"><small>Leadership</small><h2>A board security report built around one decision</h2><p>Replace a crowded dashboard with a concise board paper that presents business impact, evidence, options and a date for reassessment.</p><span>Read article ↗</span></a>
+</div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../services/penetration-testing/">Penetration Testing</a>
+          <a href="../services/red-team/">Red Team Operations</a>
+          <a href="../services/managed-soc/">SOC as a Service</a>
+          <a href="../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../services/incident-response/">Incident Response</a>
+          <a href="../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../guides/">Planning Guides</a>
+          <a href="../our-approach/">Our Approach</a>
+          <a href="../about/">About Us</a>
+          <a href="../blog/" aria-current="page">Blog</a>
+          <a href="../industries/">Industries</a>
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../pricing/">Pricing</a>
+          <a href="../pricing/#calculator">ROI Calculator</a>
+          <a href="../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

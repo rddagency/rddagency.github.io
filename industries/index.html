@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Security for Finance, Energy and Healthcare | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../assets/css/transition.css">
     <meta
       name="description"
       content="Explore cybersecurity planning scenarios for payment approvals, energy operations and hospital recovery. Identify decision makers and review priorities."
@@ -87,11 +106,29 @@
       }
     </script>
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <script defer src="../assets/js/app.js"></script>
     <script defer src="../assets/vendor/three.min.js"></script>
-    <script defer src="../assets/js/scene.js"></script>
-  </head>
+<script defer src="../assets/vendor/gsap.min.js"></script>
+<script defer src="../assets/js/transition.js"></script>
+<script defer src="../assets/js/app.js"></script>
+    
+    <script defer src="../assets/js/studio.js"></script>
+<script defer src="../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../assets/css/depth.css"><script defer src="../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../assets/js/objects.js"></script><script defer src="../assets/js/depth.js"></script><link rel="stylesheet" href="../assets/css/field.css">
+<script defer src="../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../assets/css/orbit.css">
+<link rel="stylesheet" href="../assets/css/journal.css">
+</head>
   <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../">
@@ -127,6 +164,7 @@
           <a href="../case-studies/">Case Studies</a>
           <a href="../pricing/">Pricing</a>
           <a href="../about/">About Us</a>
+          <a href="../blog/">Blog</a>
           <a class="mobileContact" href="../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../services/incident-response/">
@@ -143,49 +181,43 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="sectors" style="--ink:#ffe68b">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="1">
-            <canvas
+          <div class="scene" data-model="skyline" data-art="9" data-tone="ffe68b" data-shape="relay">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D skyline model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
           <div class="lead">
             <small>Industries</small>
-            <h1>
-              Security by sector
-              <em>.</em>
-            </h1>
-            <p>
-              Explore three planning scenarios. Each starts with a business decision and identifies the people
-              who need to be involved.
-            </p>
+            <h1>Security by industry<em>.</em></h1>
+            <p>The same outage can delay a payment, interrupt maintenance or leave a clinic without its schedule. Explore how each sector weighs disruption and who needs a voice in the decision.</p><div class="directory-links"><a href="#part-1"><span>01</span>Finance <i aria-hidden="true">↘</i></a><a href="#part-2"><span>02</span>Energy <i aria-hidden="true">↘</i></a><a href="#part-3"><span>03</span>Healthcare <i aria-hidden="true">↘</i></a></div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="triptych"><section data-layout="column" id="part-1">
         <div class="wrap">
-          <small>Planning scenario</small>
+          <small>01 &nbsp; / &nbsp; Settlement deadline</small>
           <h2>Financial services</h2>
           <p>
             A supplier changes payment details just before a large transfer. Who can pause settlement, verify
             the request and bring the right teams together?
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Review scope</h3>
             <div>Payment approvals, third-party access and fraud escalation</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Who to involve</h3>
             <div>Treasury lead, fraud operations, identity team and internal audit</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Planning outcome</h3>
             <div>
               A documented decision path from the first suspicious request to the final payment decision.
@@ -198,23 +230,23 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="column" id="part-2">
         <div class="wrap">
-          <small>Planning scenario</small>
+          <small>02 &nbsp; / &nbsp; Maintenance window</small>
           <h2>Energy and infrastructure</h2>
           <p>
             A monitoring alert affects several sites. How can the operations team assess the risk while
             keeping essential services available?
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Review scope</h3>
             <div>Supplier dependencies, monitoring visibility and operational change windows</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Who to involve</h3>
             <div>Plant operators, engineering, security operations and vendor management</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Planning outcome</h3>
             <div>
               A site-by-site record of critical dependencies, monitoring gaps and escalation contacts.
@@ -227,23 +259,23 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="column" id="part-3">
         <div class="wrap">
-          <small>Planning scenario</small>
+          <small>03 &nbsp; / &nbsp; Clinical downtime</small>
           <h2>Healthcare</h2>
           <p>
             A clinical system becomes unavailable across several hospitals. Which services need to return
             first and who confirms they are ready?
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Review scope</h3>
             <div>Clinical continuity, shared identity services and recovery priorities</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Who to involve</h3>
             <div>Clinical leads, hospital IT, privacy officers and business continuity teams</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Planning outcome</h3>
             <div>A recovery sequence with service owners, dependencies and acceptance criteria.</div>
           </div>
@@ -254,7 +286,17 @@
           </div>
         </div>
       </section>
-    </main>
+    </div><div class="field" data-model="chart" id="story" style="--tone:#ffe68b" data-form="relay" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 09<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Sector comparison</div><h2 id="field-title">What counts as recovery?</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Financial services</summary><p>A payment platform can be online while yesterday’s transfers remain unresolved. Finance needs a reconciled queue and a reliable way to distinguish pending items from completed ones.</p></details>
+<details><summary><span>02</span>Energy operations</summary><p>Two facilities may share a vendor and still operate under different conditions. Local operators need to confirm equipment state and work permits before normal maintenance resumes.</p></details>
+<details><summary><span>03</span>Healthcare</summary><p>Clinical staff may have recorded changes on paper during downtime. A working screen is only one part of recovery. Someone must reconcile those notes with the patient record.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+</main>
     <footer>
       <div class="wrap foot">
         <div>
@@ -291,6 +333,7 @@
           <a href="../guides/">Planning Guides</a>
           <a href="../our-approach/">Our Approach</a>
           <a href="../about/">About Us</a>
+          <a href="../blog/">Blog</a>
           <a href="../industries/">Industries</a>
           <a href="../case-studies/">Case Studies</a>
           <a href="../pricing/">Pricing</a>

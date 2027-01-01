@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What the night shift needs from an open case | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/soc-shift-handover/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/soc-shift-handover/">
+<meta property="og:title" content="What the night shift needs from an open case">
+<meta property="og:description" content="Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/01.webp">
+<meta property="og:image:alt" content="Two analysts changing shifts in a security operations room">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the night shift needs from an open case">
+<meta name="twitter:description" content="Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/01.webp">
+<meta name="twitter:image:alt" content="Two analysts changing shifts in a security operations room">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/soc-shift-handover/", "mainEntityOfPage": "https://rddagency.github.io/blog/soc-shift-handover/", "headline": "What the night shift needs from an open case", "name": "What the night shift needs from an open case", "description": "Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.", "image": ["https://rddagency.github.io/assets/journal/01.webp", "https://rddagency.github.io/assets/journal/detail-02.webp", "https://rddagency.github.io/assets/journal/detail-03.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Security operations", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 644}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-1" style="--ink:#7ed4ff"><section class="feature night-desk" data-issue="1"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Security operations</small><h1>What the night shift needs from an open case</h1><p>Follow an unfinished SOC investigation through a shift change and learn how to document the last observation, pending decision and next owner.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/01.webp" alt="Two analysts changing shifts in a security operations room" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">The last line in a case reads “Waiting for infrastructure.” It is 23:57. The analyst who wrote it has been on duty for hours. Their replacement can see a long conversation but has no idea when to interrupt the on-call engineer.</p><h2>Write the sentence a colleague will need at 02:00</h2><p>A useful handover is specific enough to survive a change of people. Replace the vague line with “Infrastructure is checking whether the maintenance window includes the London reporting service. The duty engineer accepted the request at 23:42 UTC and expects to reply by 00:15.”</p><p>The next analyst can now distinguish a pending answer from an unanswered message. They can also see when to consult the agreed escalation procedure.</p><h2>Preserve the reason for keeping the case open</h2><p>Imagine the missing activity records start arriving again at midnight. Is the case finished? Perhaps the team still needs to establish whether records from the gap are available. Include the question that would justify closing the investigation and the evidence someone should review.</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; The reply arrives, but the question survives</a><a href="#chapter-2">02 &nbsp; Make a silence visible</a><a href="#chapter-3">03 &nbsp; Give the next shift a usable ending</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="25" data-model="console" data-tone="7ed4ff" data-shape="console">
+ <canvas tabindex="0" aria-label="Interactive console model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">The midnight handover</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-I"><figure><img src="../../assets/journal/detail-02.webp" width="752" height="496" loading="lazy" decoding="async" alt="An analyst monitoring a blue-lit operations room at night"></figure></div><div class="piece piece-A"><h2 id="chapter-1">The reply arrives, but the question survives</h2><p>At 00:08 the engineer replies, “Maintenance completed.” The incoming analyst sees a fresh stream of records and prepares to resolve the case. A second look at the outgoing shift’s question changes the decision. Nobody has established whether the London service was part of the approved work, or whether records from the missing interval will arrive later.</p><p>In a handover exercise, ask the incoming analyst to write the exact follow-up they would send. A useful version names the service and the interval. “Does the approved work include London reporting between 23:20 and 23:48 UTC? Can you confirm what happened to records generated during that period?” A precise question is easier for a busy engineer to answer in one reply.</p></div><div class="piece piece-B"><h2 id="chapter-2">Make a silence visible</h2><p>There is a meaningful difference between sending a handover and receiving one. In this example the outgoing analyst posts the case at 23:54. The night analyst acknowledges it at 00:02. Those eight minutes belong in the record even if everyone followed the agreed process.</p><p>Imagine that ten of twelve sampled cases were accepted in less than five minutes. Two took nearly an hour. Before averaging the results, read the two long cases. One might have gone to an obsolete queue. The other might have arrived during an urgent incident when a backup analyst was supposed to take routine work. A single average conceals both explanations.</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="The midnight handover"><div role="row"><span role="columnheader" data-key="Shift record">Shift record</span><span role="columnheader" data-key="Before midnight">Before midnight</span><span role="columnheader" data-key="After midnight">After midnight</span></div><div role="row"><span role="cell" data-key="Shift record">Ownership</span><span role="cell" data-key="Before midnight">Day analyst retains the case</span><span role="cell" data-key="After midnight">Night analyst confirms acceptance at 00:02</span></div><div role="row"><span role="cell" data-key="Shift record">Current signal</span><span role="cell" data-key="Before midnight">No recent activity visible</span><span role="cell" data-key="After midnight">New activity appears at 00:08</span></div><div role="row"><span role="cell" data-key="Shift record">Historical gap</span><span role="cell" data-key="Before midnight">28 minutes under review</span><span role="cell" data-key="After midnight">Still unresolved despite resumed activity</span></div><div role="row"><span role="cell" data-key="Shift record">Next contact</span><span role="cell" data-key="Before midnight">Duty engineer</span><span role="cell" data-key="After midnight">Reporting owner for the missing interval</span></div></div></div><div class="piece piece-C"><h2 id="chapter-3">Give the next shift a usable ending</h2><p>A closure note can be short. It should tell a future reader how the team resolved the original uncertainty. If the reporting owner confirms the gap cannot be reconstructed, document the limitation and the person who accepted the follow-up. A question that moves to another team needs a destination.</p></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-03.webp" width="752" height="496" loading="lazy" decoding="async" alt="Two colleagues reviewing a workstation at shift change"></figure></div><div class="piece piece-Q"><blockquote>Try the two-minute test. Give a colleague only the most recent case note. Can they explain what changed, what remains open and when the next action is due?</blockquote></div></div></div><div class="closing"><h2>Test the handover in reverse</h2><p>Ask the receiving analyst to explain the next action without opening the original chat. Listen for three details. Can they name the affected service, describe the outstanding uncertainty and identify who owns the next check?</p><p>If they cannot, the missing information belongs in the case record. A longer transcript rarely helps someone locate a single decision.</p><h2>Review a sample each month</h2><p>Select a handful of cases that crossed shifts and reconstruct the elapsed time between an update and an acknowledged handoff. Separate investigation time from waiting time. The remedy for a missing contact is different from the remedy for a difficult investigation.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="external">NIST incident response recommendations ↗</a></div>
+ <a class="btn outline" href="../../services/managed-soc/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../temporary-cloud-access/">Next article &nbsp; / &nbsp; Give temporary cloud access an ending →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

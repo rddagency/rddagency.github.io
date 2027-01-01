@@ -4,30 +4,183 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page unavailable | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="https://rddagency.github.io/assets/css/transition.css">
     <meta name="robots" content="noindex" />
-    <style>
-      body {
-        background: #08080a;
-        color: white;
-        font: 1.2rem Arial;
-        padding: 12vw;
-      }
-      a {
-        color: #ff464e;
-      }
-      h1 {
-        font-size: clamp(2rem, 6vw, 5rem);
-      }
-    </style>
-  </head>
+    <link rel="stylesheet" href="https://rddagency.github.io/assets/css/style.css" />
+    <script defer src="https://rddagency.github.io/assets/vendor/three.min.js"></script>
+<script defer src="https://rddagency.github.io/assets/vendor/gsap.min.js"></script>
+<script defer src="https://rddagency.github.io/assets/js/transition.js"></script>
+<script defer src="https://rddagency.github.io/assets/js/app.js"></script>
+    
+
+    <script defer src="https://rddagency.github.io/assets/js/studio.js"></script>
+<script defer src="https://rddagency.github.io/assets/js/scene.js"></script>
+  <link rel="stylesheet" href="https://rddagency.github.io/assets/css/depth.css"><script defer src="https://rddagency.github.io/assets/vendor/ScrollTrigger.min.js"></script><script defer src="https://rddagency.github.io/assets/js/objects.js"></script><script defer src="https://rddagency.github.io/assets/js/depth.js"></script><link rel="stylesheet" href="https://rddagency.github.io/assets/css/field.css">
+<script defer src="https://rddagency.github.io/assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="https://rddagency.github.io/assets/css/orbit.css">
+<link rel="stylesheet" href="https://rddagency.github.io/assets/css/journal.css">
+</head>
   <body>
-    <strong>RDD Agency / 404</strong>
-    <h1>Page unavailable</h1>
-    <p>This address may have changed.</p>
-    <a href="https://rddagency.github.io/">Home</a>
-    ·
-    <a href="https://rddagency.github.io/services/">Services</a>
-    ·
-    <a href="https://rddagency.github.io/contact/">Contact</a>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="https://rddagency.github.io/">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="https://rddagency.github.io/guides/">Planning Guides</a>
+              <a href="https://rddagency.github.io/services/">All services</a>
+              <a href="https://rddagency.github.io/our-approach/">Our Approach</a>
+              <a href="https://rddagency.github.io/services/penetration-testing/">Penetration Testing</a>
+              <a href="https://rddagency.github.io/services/red-team/">Red Team Operations</a>
+              <a href="https://rddagency.github.io/services/managed-soc/">SOC as a Service</a>
+              <a href="https://rddagency.github.io/services/threat-intelligence/">Threat Intelligence</a>
+              <a href="https://rddagency.github.io/services/incident-response/">Incident Response</a>
+              <a href="https://rddagency.github.io/services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="https://rddagency.github.io/industries/">Industries</a>
+          <a href="https://rddagency.github.io/case-studies/">Case Studies</a>
+          <a href="https://rddagency.github.io/pricing/">Pricing</a>
+          <a href="https://rddagency.github.io/about/">About Us</a>
+          <a href="https://rddagency.github.io/blog/">Blog</a>
+          <a class="mobileContact" href="https://rddagency.github.io/contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="https://rddagency.github.io/services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="https://rddagency.github.io/contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="missing" style="--ink:#f96e97">
+      <section class="intro">
+        <div class="wrap inner">
+          <div class="scene" data-model="broken" data-art="22" data-tone="f96e97" data-shape="lost">
+            <div class="reticle" aria-hidden="true"></div><canvas
+              tabindex="0"
+              aria-label="Interrupted 3D rings. Drag or use arrow keys to rotate."
+            ></canvas>
+            <div class="controls">
+              <span>Drag to rotate</span>
+              
+            </div>
+          </div>
+          <div class="lead">
+            <small>404 / Page unavailable</small>
+            <strong class="error-number" aria-hidden="true">404</strong><h1>Page not found<em>.</em></h1>
+            <p>This address does not match a current RDD page. Open the service directory to find a specialist or return home to explore the site.</p>
+            <div class="actions">
+              <a class="btn" href="https://rddagency.github.io/services/">View services</a>
+              <a class="btn outline" href="https://rddagency.github.io/">Home</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    <div class="field" data-model="aperture" id="story" style="--tone:#f96e97" data-form="lost" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 22<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Directory help</div><h2 id="field-title">Looking for a saved resource?</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>An older bookmark</summary><p>Start at the homepage and choose the section by name. Once you find the current page, replace your saved address with the one in your browser.</p></details>
+<details><summary><span>02</span>A planning worksheet</summary><p>Open Guides from the navigation menu. The assessment, monitoring and cloud worksheets are part of their respective guides and can be printed from there.</p></details>
+<details><summary><span>03</span>A link from a colleague</summary><p>Ask the sender for the title of the resource. If the link was meant for a private document, use the original agreed sharing channel to request access.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+</main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="https://rddagency.github.io/">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="https://rddagency.github.io/services/penetration-testing/">Penetration Testing</a>
+          <a href="https://rddagency.github.io/services/red-team/">Red Team Operations</a>
+          <a href="https://rddagency.github.io/services/managed-soc/">SOC as a Service</a>
+          <a href="https://rddagency.github.io/services/threat-intelligence/">Threat Intelligence</a>
+          <a href="https://rddagency.github.io/services/incident-response/">Incident Response</a>
+          <a href="https://rddagency.github.io/services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="https://rddagency.github.io/guides/">Planning Guides</a>
+          <a href="https://rddagency.github.io/our-approach/">Our Approach</a>
+          <a href="https://rddagency.github.io/about/">About Us</a>
+          <a href="https://rddagency.github.io/blog/">Blog</a>
+          <a href="https://rddagency.github.io/industries/">Industries</a>
+          <a href="https://rddagency.github.io/case-studies/">Case Studies</a>
+          <a href="https://rddagency.github.io/pricing/">Pricing</a>
+          <a href="https://rddagency.github.io/pricing/#calculator">ROI Calculator</a>
+          <a href="https://rddagency.github.io/contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A restore test should end with a completed task | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/restore-rehearsal/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/restore-rehearsal/">
+<meta property="og:title" content="A restore test should end with a completed task">
+<meta property="og:description" content="Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/04.webp">
+<meta property="og:image:alt" content="A brushed-steel magnetic archive reel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A restore test should end with a completed task">
+<meta name="twitter:description" content="Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/04.webp">
+<meta name="twitter:image:alt" content="A brushed-steel magnetic archive reel">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/restore-rehearsal/", "mainEntityOfPage": "https://rddagency.github.io/blog/restore-rehearsal/", "headline": "A restore test should end with a completed task", "name": "A restore test should end with a completed task", "description": "Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.", "image": ["https://rddagency.github.io/assets/journal/04.webp", "https://rddagency.github.io/assets/journal/detail-08.webp", "https://rddagency.github.io/assets/journal/detail-09.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Recovery", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 603}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-4" style="--ink:#ff6e70"><section class="feature rewind" data-issue="4"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Recovery</small><h1>A restore test should end with a completed task</h1><p>Design a recovery rehearsal that follows one business transaction from restored records to user acceptance, with a clear record of unresolved gaps.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/04.webp" alt="A brushed-steel magnetic archive reel" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">The backup team reports that a restore finished in 42 minutes. The warehouse supervisor asks when staff can print the next dispatch label. These two conversations often end up in separate reports.</p><h2>Choose a recognisable finish line</h2><p>For a rehearsal, pick an ordinary task that uses several parts of the service. A dispatch label needs a valid order, a destination, a stock allocation and a working output route. Use approved test records in an isolated exercise environment and agree on the expected result beforehand.</p><h2>Separate the clocks</h2><p>Record when the rehearsal starts, when the restored environment becomes available and when a business user completes the task. If the restore finishes at 10:42 but a supervisor cannot verify a label until 11:26, the unexplained interval deserves attention.</p><p>In a debrief, ask what occupied those 44 minutes. Was the nominated reviewer available? Did the exercise include a suitable printer substitute? Was everyone looking at the same version of the test order?</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; Reconstruct the missing 44 minutes</a><a href="#chapter-2">02 &nbsp; Inspect the output, not just the printer</a><a href="#chapter-3">03 &nbsp; Compare the second attempt fairly</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="28" data-model="reel" data-tone="ff6e70" data-shape="reel">
+ <canvas tabindex="0" aria-label="Interactive reel model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">Recovery acceptance test</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-A"><h2 id="chapter-1">Reconstruct the missing 44 minutes</h2><p>Imagine that three people kept separate notes. Storage operations recorded a successful restore at 10:42. The application lead started checks at 10:54. The warehouse supervisor first heard that the exercise was ready at 11:12. A label appeared at 11:26. Put the notes in time order before asking people to explain delays.</p><p>The sequence suggests three intervals worth investigating. The first 12 minutes may reflect the time it took to notify the application lead. The next 18 minutes could represent ordinary validation. The last 14 minutes may include travel to the exercise workstation. Only the people who performed the work can confirm those interpretations.</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="Recovery acceptance test"><div role="row"><span role="columnheader" data-key="Exercise milestone">Exercise milestone</span><span role="columnheader" data-key="Clock time">Clock time</span><span role="columnheader" data-key="Elapsed since start">Elapsed since start</span></div><div role="row"><span role="cell" data-key="Exercise milestone">Exercise begins</span><span role="cell" data-key="Clock time">10:00</span><span role="cell" data-key="Elapsed since start">0 minutes</span></div><div role="row"><span role="cell" data-key="Exercise milestone">Storage available</span><span role="cell" data-key="Clock time">10:42</span><span role="cell" data-key="Elapsed since start">42 minutes</span></div><div role="row"><span role="cell" data-key="Exercise milestone">Application checks start</span><span role="cell" data-key="Clock time">10:54</span><span role="cell" data-key="Elapsed since start">54 minutes</span></div><div role="row"><span role="cell" data-key="Exercise milestone">Warehouse reviewer notified</span><span role="cell" data-key="Clock time">11:12</span><span role="cell" data-key="Elapsed since start">72 minutes</span></div><div role="row"><span role="cell" data-key="Exercise milestone">Label verified</span><span role="cell" data-key="Clock time">11:26</span><span role="cell" data-key="Elapsed since start">86 minutes</span></div></div></div><div class="piece piece-B"><h2 id="chapter-2">Inspect the output, not just the printer</h2><p>Give the reviewer a synthetic order with a known destination, quantity and delivery service. Include a second order with a similar identifier and a different destination. The reviewer should be able to show which record they selected and identify a label that prints successfully but belongs to the wrong order.</p><p>Write down which parts of the exercise were substitutes. If a test printer produces a label without contacting the delivery company, the result tells you about the internal workflow. It leaves the carrier connection untested. State that limitation where the reader will see the successful result.</p></div><div class="piece piece-I"><figure><img src="../../assets/journal/detail-08.webp" width="752" height="496" loading="lazy" decoding="async" alt="A technician fitting a storage drive into an array"></figure></div><div class="piece piece-C"><h2 id="chapter-3">Compare the second attempt fairly</h2><p>In a repeat exercise, imagine the storage phase takes 48 minutes and the business check finishes at 11:08 after the same 10:00 start. The storage phase took six minutes longer. The complete task finished 18 minutes sooner. Both observations are valuable.</p><p>Ask what changed in the time after storage became available. Perhaps the supervisor joined the exercise earlier, or someone prepared test data in advance. Identify which improvement the team can reproduce under realistic staffing conditions.</p></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-09.webp" width="752" height="496" loading="lazy" decoding="async" alt="A thermal printer producing a test shipping label"></figure></div><div class="piece piece-Q"><blockquote>Record two results together. How long did it take to restore the environment, and how long did it take a business user to verify the agreed task?</blockquote></div></div></div><div class="closing"><h2>Check the boundary of the recovery</h2><p>A successful label says little about orders received after the recovery point. Give the finance or operations owner a separate question about how they would identify transactions that need reconciliation. Record what the rehearsal proved and which dependencies were simulated.</p><h2>Make the next test different</h2><p>Repeat the exercise after addressing the biggest delay. Keep the business task constant so the results are comparable. Then change a single condition, such as the availability of the usual reviewer, to see whether the improvement depends on one person.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="external">NIST incident response recommendations ↗</a></div>
+ <a class="btn outline" href="../../services/incident-response/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../clinic-scheduling/">Next article &nbsp; / &nbsp; When two clinics see different appointment lists →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

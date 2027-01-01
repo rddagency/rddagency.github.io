@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When two clinics see different appointment lists | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
+    <meta name="description" content="Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rddagency.github.io/blog/clinic-scheduling/">
+<link rel="icon" href="../../assets/images/logo.svg">
+<meta property="og:site_name" content="RDD Agency">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-01">
+<meta name="author" content="RDD Agency">
+<meta property="og:url" content="https://rddagency.github.io/blog/clinic-scheduling/">
+<meta property="og:title" content="When two clinics see different appointment lists">
+<meta property="og:description" content="Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.">
+<meta property="og:image" content="https://rddagency.github.io/assets/journal/05.webp">
+<meta property="og:image:alt" content="An empty hospital corridor with a medical cart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When two clinics see different appointment lists">
+<meta name="twitter:description" content="Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.">
+<meta name="twitter:image" content="https://rddagency.github.io/assets/journal/05.webp">
+<meta name="twitter:image:alt" content="An empty hospital corridor with a medical cart">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://rddagency.github.io/blog/clinic-scheduling/", "mainEntityOfPage": "https://rddagency.github.io/blog/clinic-scheduling/", "headline": "When two clinics see different appointment lists", "name": "When two clinics see different appointment lists", "description": "Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.", "image": ["https://rddagency.github.io/assets/journal/05.webp", "https://rddagency.github.io/assets/journal/detail-10.webp", "https://rddagency.github.io/assets/journal/detail-11.webp"], "author": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "RDD Agency", "url": "https://rddagency.github.io/", "logo": "https://rddagency.github.io/assets/images/logo.svg"}, "inLanguage": "en", "articleSection": "Healthcare", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "wordCount": 644}</script>
+<link rel="stylesheet" href="../../assets/css/style.css" />
+    <script defer src="../../assets/vendor/three.min.js"></script>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+<link rel="stylesheet" href="../../assets/css/feature.css"><script defer src="../../assets/js/feature.js"></script></head>
+  <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="../../">
+          <svg viewBox="0 0 40 44" aria-hidden="true">
+            <path
+              fill="#ff3039"
+              stroke="none"
+              d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+            />
+          </svg>
+          RDD
+          <span>Agency</span>
+        </a>
+        <nav id="nav">
+          <details>
+            <summary>
+              Services
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="drop">
+              <a href="../../guides/">Planning Guides</a>
+              <a href="../../services/">All services</a>
+              <a href="../../our-approach/">Our Approach</a>
+              <a href="../../services/penetration-testing/">Penetration Testing</a>
+              <a href="../../services/red-team/">Red Team Operations</a>
+              <a href="../../services/managed-soc/">SOC as a Service</a>
+              <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+              <a href="../../services/incident-response/">Incident Response</a>
+              <a href="../../services/cloud-security/">Cloud Security</a>
+            </div>
+          </details>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a class="mobileContact" href="../../contact/">Contact Us</a>
+        </nav>
+        <a class="urgent" href="../../services/incident-response/">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 20v-4h18v4z M6 16v-5a6 6 0 0 1 12 0v5 M12 1v2 M2 5l2 2 M22 5l-2 2 M9 12q0-3 3-3" />
+          </svg>
+          Incident Response
+        </a>
+        <a class="btn white" href="../../contact/">Contact Us</a>
+        <button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 6h18 M3 12h18 M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="content" class="journal issue-5" style="--ink:#76e8d7"><section class="feature ward" data-issue="5"><div class="wrap"><div class="mast"><div class="caption"><small><a href="../">Blog</a> &nbsp; / &nbsp; Healthcare</small><h1>When two clinics see different appointment lists</h1><p>Explore a fictional scheduling outage and build a coordination brief that distinguishes local availability, outstanding changes and reconciliation work.</p><div class="credits">RDD Agency &nbsp; · &nbsp; <time datetime="2027-01-01">1 January 2027</time> &nbsp; · &nbsp; 3 min read</div></div><img src="../../assets/journal/05.webp" alt="An empty hospital corridor with a medical cart" width="756" height="500" fetchpriority="high"></div><div class="front"><div class="opener"><p class="lede">One clinic has a printed appointment list from 08:00. A second can see bookings but cannot save changes. A third has a working system and a growing queue of calls. A single red status icon loses most of that information.</p><h2>Describe a capability at a particular time</h2><p>For a coordination exercise, ask each location to describe what its team can view, record and reconcile. Write down when the information was last checked and who provided it. A site that can view appointments may still be unable to record an arrival.</p><p>Keep the shared briefing limited to operational status. Patient information belongs in the approved clinical records and communication channels. The exercise should follow local downtime procedures and leave clinical decisions to designated clinical staff.</p><h2>Account for changes made during the interruption</h2><p>Suppose the first site records a cancellation while the second site receives a request to move the same booking. When the central platform returns, the two updates may conflict. The rehearsal should establish who will resolve discrepancies and how outstanding items will be tracked.</p></div><div class="index-lines"><a href="#chapter-1">01 &nbsp; A morning at three reception desks</a><a href="#chapter-2">02 &nbsp; Follow one fictional booking through the gap</a><a href="#chapter-3">03 &nbsp; Write an ending the next shift can understand</a></div></div><div class="track"><div class="dock"><div class="scene" data-art="29" data-model="medical" data-tone="76e8d7" data-shape="medical">
+ <canvas tabindex="0" aria-label="Interactive medical model. Drag or use the arrow keys."></canvas>
+ <div class="controls"><span>Drag to rotate</span></div></div><div class="model-label">Clinic coordination desk</div><div class="meter"><i></i></div></div><div class="chapters"><div class="piece piece-I"><figure><img src="../../assets/journal/detail-10.webp" width="752" height="496" loading="lazy" decoding="async" alt="An empty clinic reception area with monitors and a clipboard"></figure></div><div class="piece piece-A"><h2 id="chapter-1">A morning at three reception desks</h2><p>At 08:40 the coordination lead asks whether appointments are visible. All three sites answer yes. The answer sounds encouraging until someone asks the reception teams to describe the last change they can see. One clinic is looking at a list printed 40 minutes earlier. Another can see a new booking but cannot record an arrival. The third can do both.</p><p>Replace the single availability question with a small set of questions about the work. Can the team see the day’s list? Can staff record changes through the approved process? Can another location see those changes? Keep the time of the observation close to the answer.</p></div><div class="piece piece-R"><div class="record" role="table" aria-label="Clinic coordination desk"><div role="row"><span role="columnheader" data-key="Fictional site">Fictional site</span><span role="columnheader" data-key="What staff can see">What staff can see</span><span role="columnheader" data-key="What the coordinator needs next">What the coordinator needs next</span></div><div role="row"><span role="cell" data-key="Fictional site">North</span><span role="cell" data-key="What staff can see">A paper list printed at 08:00</span><span role="cell" data-key="What the coordinator needs next">Time of the next authorized update</span></div><div role="row"><span role="cell" data-key="Fictional site">Central</span><span role="cell" data-key="What staff can see">Current bookings in a read-only view</span><span role="cell" data-key="What the coordinator needs next">Owner of the outstanding changes</span></div><div role="row"><span role="cell" data-key="Fictional site">West</span><span role="cell" data-key="What staff can see">New bookings and recent changes</span><span role="cell" data-key="What the coordinator needs next">Confirmation of what other sites can see</span></div></div></div><div class="piece piece-B"><h2 id="chapter-2">Follow one fictional booking through the gap</h2><p>Use a made-up appointment reference in a tabletop exercise. A cancellation reaches North at 08:45. Central receives a rescheduling request for the same reference at 08:52. Each team records the request according to its approved local procedure. At 09:10 the scheduling application returns.</p><p>Ask the participants to describe the two records without deciding which request takes precedence. Can the designated coordinator find both entries? Can they tell when each request arrived? Who is authorized to clarify the customer’s intention? This keeps the exercise focused on administrative coordination and leaves clinical priorities with the appropriate staff.</p></div><div class="piece piece-C"><h2 id="chapter-3">Write an ending the next shift can understand</h2><p>At 10:00 the central application may show all three sites as connected. The incoming team still needs to know whether the morning’s changes have been checked. A useful shift note names the owner of the reconciliation queue and the next time they will report progress.</p><p>One simple measure for the debrief is the age of the oldest unresolved administrative change. Pair it with a count of outstanding items. A small queue can still contain an old discrepancy that has passed through several shifts.</p></div><div class="piece piece-J"><figure><img src="../../assets/journal/detail-11.webp" width="752" height="496" loading="lazy" decoding="async" alt="Two clinic administrators comparing paper schedules"></figure></div><div class="piece piece-Q"><blockquote>“All locations have access. Two administrative changes still require reconciliation. The appointment office owns the queue and will update reception leads at 10:30.”</blockquote></div></div></div><div class="closing"><h2>Write a better return-to-service message</h2><p>“Booking access restored at two locations. Site three is confirming whether updates are visible. The appointment office is reconciling downtime changes and will provide another status report at 14:00.”</p><p>This wording separates technical availability from unfinished administrative work. Each listener can see which question remains open.</p><h2>Debrief with the people who took the calls</h2><p>Ask which questions callers raised most often and which answers staff struggled to confirm. A small change to the coordination brief may prevent several departments from requesting the same information during the next exercise.</p>
+ <div class="reference">Further reading &nbsp; <a href="https://www.nist.gov/cyberframework" rel="external">NIST Cybersecurity Framework ↗</a></div>
+ <a class="btn outline" href="../../industries/healthcare/">Explore related work ↗</a></div></div></section><div class="wrap more"><a href="../">← All articles</a><a href="../payment-change-review/">Next article &nbsp; / &nbsp; A supplier changes bank details before cutoff →</a></div></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="logo" href="../../">
+            <svg viewBox="0 0 40 44" aria-hidden="true">
+              <path
+                fill="#ff3039"
+                stroke="none"
+                d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"
+              />
+            </svg>
+            RDD
+            <span>Agency</span>
+          </a>
+          <p>
+            Razi Digital Agency
+            <br />
+            One Canada Square, Level 22
+            <br />
+            London E14 5AB, UK
+          </p>
+        </div>
+        <div>
+          <strong>Services</strong>
+          <a href="../../services/penetration-testing/">Penetration Testing</a>
+          <a href="../../services/red-team/">Red Team Operations</a>
+          <a href="../../services/managed-soc/">SOC as a Service</a>
+          <a href="../../services/threat-intelligence/">Threat Intelligence</a>
+          <a href="../../services/incident-response/">Incident Response</a>
+          <a href="../../services/cloud-security/">Cloud Security</a>
+        </div>
+        <div>
+          <strong>Agency</strong>
+          <a href="../../guides/">Planning Guides</a>
+          <a href="../../our-approach/">Our Approach</a>
+          <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../industries/">Industries</a>
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../pricing/">Pricing</a>
+          <a href="../../pricing/#calculator">ROI Calculator</a>
+          <a href="../../contact/">Contact Us</a>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2026 Razi Digital Agency. All rights reserved.</div>
+    </footer>
+  </body>
+</html>

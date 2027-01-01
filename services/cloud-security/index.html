@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cloud Security Reviews for AWS, Azure and Google Cloud | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Review cloud permissions, workload exposure and logging across AWS, Azure and Google Cloud. Get prioritized findings and a validation checklist."
@@ -110,11 +129,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
-  <body>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
+  <body class="detail">
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -150,6 +187,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -166,74 +204,85 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="platform" style="--ink:#76baff">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="3">
-            <canvas
+          <div class="scene" data-model="rack" data-art="7" data-tone="76baff" data-shape="layers">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D rack model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
-          <div class="lead">
+          <div class="lead"><div class="folio">Architecture review</div>
             <small>
               <a href="../../services/">All services</a>
-              / RDD Agency
+              / Cloud assurance
             </small>
-            <h1>
-              Cloud Security
-              <em>.</em>
-            </h1>
-            <p>Review identity, infrastructure and workloads across AWS, Azure and Google Cloud.</p>
-            <a class="btn" href="../../contact/?topic=Cloud%20Security">Discuss This Service</a>
+            <h1>Cloud security<em>.</em></h1>
+            <p>A permission granted once can follow a workload through several migrations. Trace who has access today, which settings new accounts inherit and who can approve a change across AWS, Azure or Google Cloud.</p>
+            <div class="actions">
+              <a class="btn" href="../../contact/?topic=Cloud%20Security">Scope a cloud review</a>
+              <a class="btn outline" href="#deliverables">View deliverables</a>
+            </div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="jump">
         <div class="wrap">
-          <small></small>
-          <h2>When to call us</h2>
+          <a href="#overview">Overview</a>
+          <a href="#scope">Scope</a>
+          <a href="#priorities">Planning</a>
+          <a href="#deliverables">Deliverables</a>
+          <a href="#sample">Example</a>
+          <a href="#questions">FAQs</a>
+          <a href="#prepare">Checklist</a>
+        </div>
+      </div>
+      <section data-layout="shelves" id="overview">
+        <div class="wrap">
+          <small>Platform review</small>
+          <h2>Who can change the environment?</h2>
           <p>
             A migration, new account structure or rapid growth has made it hard to track permissions and
             configuration changes.
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Scope</h3>
             <div>Map accounts, data boundaries, privileged roles and business-critical workloads.</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Delivery</h3>
             <div>Review permissions, exposure, logging and architectural choices with platform owners.</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Review</h3>
             <div>Group changes by owner and priority, then agree on how to verify each improvement.</div>
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="brief" id="scope">
         <div class="wrap">
-          <small>In detail</small>
-          <h2>What the review covers</h2>
-          <div class="row">
+          <small>Platform scope</small>
+          <h2>Permissions and inherited settings</h2>
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Identity and access</h3>
             <div>
               Map privileged roles, service accounts and external identities to an owner. Review which
               permissions still serve a business purpose.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Data and infrastructure</h3>
             <div>
               Identify where sensitive records reside, how workloads communicate and which settings differ
               across production and development accounts.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Change management</h3>
             <div>
               Separate one-off corrections from improvements to shared infrastructure templates. Agree on how
@@ -242,23 +291,100 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="portfolio" id="priorities">
         <div class="wrap">
-          <h2>What you receive</h2>
+          <small>Planning</small>
+          <h2>Where should the review begin?</h2>
+          <div class="grid">
+            <article>
+              <h3>Before migration</h3>
+              <p>
+                Start with the proposed architecture and one representative workload. Identify which controls
+                the shared platform provides and which remain with the application team.
+              </p>
+            </article>
+            <article>
+              <h3>After rapid growth</h3>
+              <p>
+                Compare new accounts and projects with the agreed baseline. Group recurring exceptions by the
+                template or business process that created them.
+              </p>
+            </article>
+            <article>
+              <h3>After a team change</h3>
+              <p>
+                Trace ownership of shared services, privileged responsibilities and outstanding exceptions.
+                Flag decisions that still point to a team that no longer supports the workload.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section data-layout="report" id="deliverables">
+        <div class="wrap">
+          <small>Deliverables</small>
+          <h2>A backlog for platform owners</h2>
           <div class="grid">
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Cloud architecture review</h3>
+              <p>
+                A map of the selected accounts, service boundaries and ownership relationships, including
+                assumptions that need confirmation.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Prioritized configuration findings</h3>
+              <p>
+                A prioritized list of configuration differences, their business impact and the distinction
+                between a local issue and a repeated platform pattern.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Ownership and validation checklist</h3>
+              <p>
+                A handover matching each action to the right team, the evidence required to verify completion
+                and any agreed exception expiry date.
+              </p>
             </article>
           </div>
+        </div>
+      </section>
+      <div class="field" data-model="key" id="story" style="--tone:#76baff" data-form="layers" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 07<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Platform review</div><h2 id="field-title">One policy, many workloads</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Find the common rule</summary><p>A platform team proposes changing the default for new accounts. List the existing projects that use the same rule and the teams that maintain exceptions outside the shared configuration.</p></details>
+<details><summary><span>02</span>Plan a small rollout</summary><p>Choose a representative workload with an available owner. Agree on the business function to check, how to recognize disruption and who can reverse the change.</p></details>
+<details><summary><span>03</span>Close the exception</summary><p>A legacy workload may need extra time. Name the owner of that exception, describe the temporary safeguards and put its expiry on the platform team’s calendar.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+<section data-layout="evidence" id="sample">
+        <div class="wrap">
+          <small>Change register example</small>
+          <h2>Shared account review</h2>
+          <p>An application moved teams while its cloud resources remained in a centrally managed account.</p>
+          <div class="row">
+            <h3>Change register</h3>
+            <div>
+              Show which changes belong to the platform team, which belong to the application team and which
+              require supplier coordination.
+            </div>
+          </div>
+          <div class="row">
+            <h3>Owner sign-off</h3>
+            <div>Has each owner accepted the work and agreed how completion will be verified?</div>
+          </div>
+          <a class="btn outline" href="../../guides/cloud-ownership/">Open planning worksheet</a>
+        </div>
+      </section>
+      <section data-layout="answers" id="questions">
+        <div class="wrap">
+          <small>Questions about platform review</small>
+          <h2>Providers and access needs</h2>
           <details class="faq">
             <summary>
               Can you review multiple providers?
@@ -283,26 +409,57 @@
               configuration evidence can support the initial review.
             </p>
           </details>
-          <a class="btn" href="../../contact/?topic=Cloud%20Security">Discuss This Service</a>
+          <details class="faq">
+            <summary>
+              Can we start with a single workload?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Yes. Choose one that uses common platform services. The first review can highlight shared
+              responsibilities, but a conclusion about one workload does not automatically apply to every
+              account.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>
+              How are exceptions treated?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Document why the exception exists, who accepted it and when it should be reviewed. Distinguish
+              an approved exception with a current owner from a configuration difference nobody can explain.
+            </p>
+          </details>
         </div>
       </section>
-      <section>
+      <section data-layout="worksheet" id="prepare">
         <div class="wrap">
-          <small>Illustrative deliverable</small>
-          <h2>Shared account review</h2>
-          <p>An application moved teams while its cloud resources remained in a centrally managed account.</p>
-          <div class="row">
-            <h3>What to document</h3>
-            <div>
-              Show which changes belong to the platform team, which belong to the application team and which
-              require supplier coordination.
-            </div>
+          <small>Preparation</small>
+          <h2>Bring an account map</h2>
+          <p>Choose one shared account and invite the people who maintain its workloads. Print your selections before reloading.</p>
+          <div class="checklist">
+            <label>
+              <input type="checkbox" />
+              Select a representative workload and business owner.
+            </label>
+            <label>
+              <input type="checkbox" />
+              List providers, accounts and environments.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Identify shared infrastructure and supplier responsibilities.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Bring the approved baseline and current exceptions.
+            </label>
+            <output aria-live="polite">0 of 4 ready</output>
           </div>
-          <div class="row">
-            <h3>Decision to close</h3>
-            <div>Has each owner accepted the work and agreed how completion will be verified?</div>
+          <div class="actions">
+            <a class="btn" href="../../contact/?topic=Cloud%20Security">Scope a cloud review</a>
+            <button class="btn outline" data-print>Print checklist</button>
           </div>
-          <a class="btn outline" href="../../guides/cloud-ownership/">Open planning worksheet</a>
         </div>
       </section>
     </main>
@@ -342,6 +499,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>

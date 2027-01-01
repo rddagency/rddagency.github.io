@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Penetration Testing for Applications and Networks | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Scope an authorized assessment of web applications, APIs, mobile workflows and networks. Review deliverables, remediation priorities and retesting."
@@ -107,11 +126,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
-  <body>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
+  <body class="detail">
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -147,6 +184,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -163,77 +201,88 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="scope" style="--ink:#40dcff">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="4">
-            <canvas
+          <div class="scene" data-model="scanner" data-art="3" data-tone="40dcff" data-shape="scan">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D scanner model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
-          <div class="lead">
+          <div class="lead"><div class="folio">Release assurance</div>
             <small>
               <a href="../../services/">All services</a>
-              / RDD Agency
+              / Release assurance
             </small>
-            <h1>
-              Penetration Testing
-              <em>.</em>
-            </h1>
-            <p>Find weaknesses in your applications, APIs and networks before a launch or audit.</p>
-            <a class="btn" href="../../contact/?topic=Penetration%20Testing">Discuss This Service</a>
+            <h1>Penetration testing<em>.</em></h1>
+            <p>Give your release manager an independent view of the risks in a specific application, API or network. We agree on boundaries with system owners and explain what each finding means for launch.</p>
+            <div class="actions">
+              <a class="btn" href="../../contact/?topic=Penetration%20Testing">Scope a test</a>
+              <a class="btn outline" href="#deliverables">View deliverables</a>
+            </div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="jump">
         <div class="wrap">
-          <small></small>
-          <h2>When to call us</h2>
+          <a href="#overview">Overview</a>
+          <a href="#scope">Scope</a>
+          <a href="#priorities">Planning</a>
+          <a href="#deliverables">Deliverables</a>
+          <a href="#sample">Example</a>
+          <a href="#questions">FAQs</a>
+          <a href="#prepare">Checklist</a>
+        </div>
+      </div>
+      <section data-layout="matrix" id="overview">
+        <div class="wrap">
+          <small>Release meeting</small>
+          <h2>What could delay the release?</h2>
           <p>
             You need to decide whether a release is ready, or give an auditor independent evidence that
             specific controls work.
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Scope</h3>
             <div>Agree on targets, test accounts, maintenance windows and systems to exclude.</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Delivery</h3>
             <div>
               Our testers examine each approved environment and confirm which findings carry real business
               impact.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Review</h3>
             <div>Engineering teams receive evidence, priorities and a retest of agreed fixes.</div>
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="steps" id="scope">
         <div class="wrap">
-          <small>In detail</small>
-          <h2>What the review covers</h2>
-          <div class="row">
+          <small>Test scope</small>
+          <h2>Applications, APIs and network boundaries</h2>
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Application boundaries</h3>
             <div>
               Choose the web, API and mobile workflows that matter most. List user roles, sensitive records
               and any third-party services that require separate permission.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Network coverage</h3>
             <div>
               Define the external address ranges, internal segments and locations included in the assessment.
               Agree on exclusions for fragile equipment.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Release decisions</h3>
             <div>
               Assign an engineering owner to each confirmed issue. Separate fixes that block release from
@@ -242,23 +291,102 @@
           </div>
         </div>
       </section>
-      <section>
+      <div class="field" data-model="switch" id="story" style="--tone:#40dcff" data-form="scan" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 03<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Release meeting</div><h2 id="field-title">Could this issue hold up launch?</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Set a release condition</summary><p>For a billing portal, customers must only see invoices that belong to their account. Write that condition into the brief and identify the product owner who can judge a failure.</p></details>
+<details><summary><span>02</span>Read the finding</summary><p>Ask which customer journey is affected, which version was reviewed and where uncertainty remains. A severity score alone cannot tell a release manager how many customers depend on that journey.</p></details>
+<details><summary><span>03</span>Record the retest</summary><p>Link the engineering change to the original finding. Capture the build reviewed, the result and any excluded configurations so a future team can tell exactly what was verified.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+<section data-layout="portfolio" id="priorities">
         <div class="wrap">
-          <h2>What you receive</h2>
+          <small>Planning</small>
+          <h2>Which systems belong in the assessment?</h2>
+          <div class="grid">
+            <article>
+              <h3>Customer application</h3>
+              <p>
+                For a portal launch, list the customer journeys and user roles that matter most. Include the
+                release version so the report can be tied to what actually ships.
+              </p>
+            </article>
+            <article>
+              <h3>Connected services</h3>
+              <p>
+                For an API review, identify the business operations exposed to partners, who owns each
+                integration and which test environments have approval.
+              </p>
+            </article>
+            <article>
+              <h3>Infrastructure</h3>
+              <p>
+                For a network assessment, distinguish locations you operate from infrastructure run by
+                suppliers. Document operating windows and the person who can halt the work.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section data-layout="report" id="deliverables">
+        <div class="wrap">
+          <small>Deliverables</small>
+          <h2>A repair plan for engineering</h2>
           <div class="grid">
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Executive risk summary</h3>
+              <p>
+                A decision brief for the release owner with the affected workflows, the consequences of
+                leaving an issue open and any limits on coverage.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Technical findings grouped by asset</h3>
+              <p>
+                An engineering handover with affected versions, supporting evidence and a recommended owner
+                for each correction.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Remediation roadmap and retest record</h3>
+              <p>
+                A change tracker linking each finding to a proposed fix, verification status and remaining
+                risk.
+              </p>
             </article>
           </div>
+        </div>
+      </section>
+      <section data-layout="evidence" id="sample">
+        <div class="wrap">
+          <small>Finding record example</small>
+          <h2>Release readiness</h2>
+          <p>The release owner needs to know which findings affect the next launch.</p>
+          <div class="row">
+            <h3>Finding record</h3>
+            <div>
+              Group confirmed issues by customer workflow. For each one, record the engineering owner, agreed
+              action and evidence required at retest.
+            </div>
+          </div>
+          <div class="row">
+            <h3>Release decision</h3>
+            <div>
+              Can the product owner identify which items are still open and who can accept the remaining risk?
+            </div>
+          </div>
+          <a class="btn outline" href="../../guides/assessment-scope/">Open planning worksheet</a>
+        </div>
+      </section>
+      <section data-layout="answers" id="questions">
+        <div class="wrap">
+          <small>Questions about release meeting</small>
+          <h2>Test conditions and retesting</h2>
           <details class="faq">
             <summary>
               What should we prepare?
@@ -283,28 +411,57 @@
               uptime requirements so we can discuss staging alternatives.
             </p>
           </details>
-          <a class="btn" href="../../contact/?topic=Penetration%20Testing">Discuss This Service</a>
+          <details class="faq">
+            <summary>
+              What changes the quote?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              The number of roles and business workflows matters as much as the number of URLs. A single
+              portal with several permission levels can require more review than several simple sites. Include
+              the expected retest window in your brief.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>
+              What if the release changes during testing?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Identify the changed components with the delivery lead. Record the version already reviewed and
+              agree which parts need a fresh review before treating the findings as release evidence.
+            </p>
+          </details>
         </div>
       </section>
-      <section>
+      <section data-layout="worksheet" id="prepare">
         <div class="wrap">
-          <small>Illustrative deliverable</small>
-          <h2>Release readiness</h2>
-          <p>The release owner needs to know which findings affect the next launch.</p>
-          <div class="row">
-            <h3>What to document</h3>
-            <div>
-              Group confirmed issues by customer workflow. For each one, record the engineering owner, agreed
-              action and evidence required at retest.
-            </div>
+          <small>Preparation</small>
+          <h2>Bring the release brief</h2>
+          <p>Confirm which build and interfaces are available for review. Print your selections before reloading.</p>
+          <div class="checklist">
+            <label>
+              <input type="checkbox" />
+              Confirm the release version and proposed launch date.
+            </label>
+            <label>
+              <input type="checkbox" />
+              List applications, APIs and user roles in scope.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Identify third-party approvals and restricted periods.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Choose the engineering lead who will own the retest.
+            </label>
+            <output aria-live="polite">0 of 4 ready</output>
           </div>
-          <div class="row">
-            <h3>Decision to close</h3>
-            <div>
-              Can the product owner identify which items are still open and who can accept the remaining risk?
-            </div>
+          <div class="actions">
+            <a class="btn" href="../../contact/?topic=Penetration%20Testing">Scope a test</a>
+            <button class="btn outline" data-print>Print checklist</button>
           </div>
-          <a class="btn outline" href="../../guides/assessment-scope/">Open planning worksheet</a>
         </div>
       </section>
     </main>
@@ -344,6 +501,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>

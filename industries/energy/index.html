@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Energy and Infrastructure Security Planning | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Plan a cross-site security review with operations, engineering and supplier teams. Map dependencies and clarify who can authorize operational changes."
@@ -82,11 +101,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
   <body>
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -122,6 +159,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -138,17 +176,17 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="station" style="--ink:#f6b451">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="1">
-            <canvas
+          <div class="scene" data-model="turbine" data-art="11" data-tone="f6b451" data-shape="turbine">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D turbine model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
           <div class="lead">
@@ -156,36 +194,30 @@
               <a href="../../industries/">Industries</a>
               / Energy and infrastructure
             </small>
-            <h1>
-              Energy and Infrastructure Security Planning
-              <em>.</em>
-            </h1>
-            <p>
-              Two sites report the same monitoring anomaly during a maintenance window. A third site uses the
-              same supplier but has no alert. What does each site know and who can approve the next step?
-            </p>
+            <h1>Energy security<em>.</em></h1>
+            <p>Two facilities report an anomaly during scheduled work. A third uses the same supplier. Operations needs to know which observations are comparable before changing a maintenance plan.</p><div class="directory-links"><a href="#part-1"><span>01</span>Site comparison <i aria-hidden="true">↘</i></a><a href="#part-2"><span>02</span>Review worksheet <i aria-hidden="true">↘</i></a></div>
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="matrix" id="part-1">
         <div class="wrap">
-          <small>Planning scenario</small>
+          <small>Maintenance coordination</small>
           <h2>Compare sites before deciding</h2>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Identify shared dependencies</h3>
             <div>
               Ask each site lead to list the supplier, service owner, maintenance calendar and monitoring
               contact for the affected service. Distinguish shared services from local exceptions.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Account for missing information</h3>
             <div>
               For the site with no alert, record whether the relevant activity is visible at all. Keep “no
               event observed” separate from “no monitoring available” in the briefing.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Agree on local authority</h3>
             <div>
               Document which decisions belong to central security and which require local engineering
@@ -194,11 +226,11 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="logbook" id="part-2">
         <div class="wrap">
-          <small>Meeting preparation</small>
+          <small>Site readiness</small>
           <h2>Site review worksheet</h2>
-          <p>Mark each item as you discuss it. Selections reset when you reload the page.</p>
+          <p>Complete this list separately with each site supervisor. Reloading clears the boxes.</p>
           <div class="checklist">
             <label>
               <input type="checkbox" />
@@ -225,7 +257,17 @@
           </div>
         </div>
       </section>
-    </main>
+    <div class="field" data-model="grid" id="story" style="--tone:#f6b451" data-form="turbine" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 11<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Operations briefing</div><h2 id="field-title">Three sites, three decisions</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Site A · Work in progress</summary><p>Ask the site lead which equipment is under maintenance and who holds the permit. Compare the observation time with the authorized work window before drawing conclusions.</p></details>
+<details><summary><span>02</span>Site B · Different conditions</summary><p>A similar observation during normal production deserves its own review. Record local conditions and the person authorized to decide whether planned work can continue safely.</p></details>
+<details><summary><span>03</span>Site C · Shared supplier</summary><p>Confirm which supplier service this facility actually uses. Share a concise request for observations with the local team and agree when headquarters should expect a reply.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+</main>
     <footer>
       <div class="wrap foot">
         <div>
@@ -262,6 +304,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>

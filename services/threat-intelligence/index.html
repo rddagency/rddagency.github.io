@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cyber Threat Intelligence Services | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Prioritize sector threats with intelligence briefs for leadership and analysts. Review evidence quality, supplier exposure and relevant indicators."
@@ -107,11 +126,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
-  <body>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
+  <body class="detail">
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -147,6 +184,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -163,77 +201,98 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="journal" style="--ink:#c78aff">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="2">
-            <canvas
+          <div class="scene" data-model="antenna" data-art="6" data-tone="c78aff" data-shape="spectrum">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D antenna model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
-          <div class="lead">
+          <div class="lead"><div class="folio">Intelligence briefing</div>
             <small>
               <a href="../../services/">All services</a>
-              / RDD Agency
+              / Intelligence briefings
             </small>
-            <h1>
-              Threat Intelligence
-              <em>.</em>
-            </h1>
-            <p>Learn which threats matter to your sector and where your defenses need attention.</p>
-            <a class="btn" href="../../contact/?topic=Threat%20Intelligence">Discuss This Service</a>
+            <h1>Threat intelligence<em>.</em></h1>
+            <p>Give your analysts a shorter reading list. We connect reports about suppliers, technologies and sectors to the services you run and the choices your team can make this week.</p>
+            <div class="actions">
+              <a class="btn" href="../../contact/?topic=Threat%20Intelligence">Request a briefing</a>
+              <a class="btn outline" href="#deliverables">View deliverables</a>
+            </div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="jump">
         <div class="wrap">
-          <small></small>
-          <h2>When to call us</h2>
+          <a href="#overview">Overview</a>
+          <a href="#scope">Scope</a>
+          <a href="#priorities">Planning</a>
+          <a href="#deliverables">Deliverables</a>
+          <a href="#sample">Example</a>
+          <a href="#questions">FAQs</a>
+          <a href="#prepare">Checklist</a>
+        </div>
+      </div>
+      <div class="field" data-model="dish" id="story" style="--tone:#c78aff" data-form="spectrum" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 06<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Briefing desk</div><h2 id="field-title">A supplier makes the headlines</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>Check relevance</summary><p>Start with the supplier relationship. A shared brand name can cover several products. Confirm which service your business buys and whether the reported issue concerns that service.</p></details>
+<details><summary><span>02</span>Separate fact from inference</summary><p>Put the supplier’s confirmed statements beside independent observations. Label assumptions and record what would change the assessment. Several articles quoting one notice still represent one source.</p></details>
+<details><summary><span>03</span>Set a review point</summary><p>If exposure remains uncertain, give procurement a precise question for the supplier. Agree on a time to revisit the decision even if the supplier has yet to respond.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+<section data-layout="brief" id="overview">
+        <div class="wrap">
+          <small>Briefing desk</small>
+          <h2>Which warnings deserve attention?</h2>
           <p>
             Your analysts receive more advisories than they can review and need to prioritize the ones that
             affect your environment.
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Scope</h3>
             <div>Identify key suppliers, technologies, operating regions and executive concerns.</div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Delivery</h3>
             <div>
               We assess relevant campaigns, compare sources and separate confirmed exposure from uncertain
               signals.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Review</h3>
             <div>Brief decision makers on priorities and give analysts context for their investigations.</div>
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="schedule" id="scope">
         <div class="wrap">
-          <small>In detail</small>
-          <h2>What the review covers</h2>
-          <div class="row">
+          <small>Research priorities</small>
+          <h2>Sources, confidence and relevance</h2>
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Intelligence priorities</h3>
             <div>
               Start with the decisions your team faces. A procurement team may need supplier context while a
               security team needs to know which campaigns affect its technology.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Evidence quality</h3>
             <div>
               Distinguish direct observations from third-party reports. Include the date, confidence and
               limits of each assessment so recipients can judge its relevance.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Distribution</h3>
             <div>
               Route urgent findings to operations. Use the leadership briefing to explain how the threat
@@ -242,23 +301,93 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="report" id="priorities">
         <div class="wrap">
-          <h2>What you receive</h2>
+          <small>Planning</small>
+          <h2>Who will use the intelligence?</h2>
+          <div class="grid">
+            <article>
+              <h3>Leadership</h3>
+              <p>
+                Start with a decision such as renewing a supplier agreement. Summarize the potential business
+                exposure and the missing evidence that could change the recommendation.
+              </p>
+            </article>
+            <article>
+              <h3>Security operations</h3>
+              <p>
+                Focus on a small set of relevant developments. Include the observation period, how current the
+                evidence is and which internal team can confirm applicability.
+              </p>
+            </article>
+            <article>
+              <h3>Risk and procurement</h3>
+              <p>
+                Group findings by supplier and service dependency. Separate questions for a vendor from work
+                that your own platform owners can resolve.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section data-layout="portfolio" id="deliverables">
+        <div class="wrap">
+          <small>Deliverables</small>
+          <h2>Briefings for different audiences</h2>
           <div class="grid">
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Sector threat profile</h3>
+              <p>
+                An assessment of activity relevant to your sector and operating regions, with key assumptions
+                and uncertainty stated plainly.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Indicators with confidence and context</h3>
+              <p>
+                A working reference for analysts with observation dates, confidence levels and limits on when
+                the information should be used.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Executive briefing and watchlist</h3>
+              <p>
+                A decision brief with priority questions, owners for outstanding checks and triggers for
+                revisiting the assessment.
+              </p>
             </article>
           </div>
+        </div>
+      </section>
+      <section data-layout="evidence" id="sample">
+        <div class="wrap">
+          <small>Evidence and confidence example</small>
+          <h2>Supplier risk briefing</h2>
+          <p>
+            A sector advisory names a supplier used by several teams. The affected product versions remain
+            unclear.
+          </p>
+          <div class="row">
+            <h3>Evidence and confidence</h3>
+            <div>
+              Separate the public report from confirmed internal exposure. List the business units awaiting
+              supplier confirmation and assign an owner for the next update.
+            </div>
+          </div>
+          <div class="row">
+            <h3>Supplier follow-up</h3>
+            <div>What decision can leadership make now and what evidence would change it?</div>
+          </div>
+          <a class="btn outline" href="../../industries/energy/">Open planning worksheet</a>
+        </div>
+      </section>
+      <section data-layout="answers" id="questions">
+        <div class="wrap">
+          <small>Questions about briefing desk</small>
+          <h2>Sources and publication frequency</h2>
           <details class="faq">
             <summary>
               Who receives the reporting?
@@ -283,29 +412,57 @@
               and decisions that remain open.
             </p>
           </details>
-          <a class="btn" href="../../contact/?topic=Threat%20Intelligence">Discuss This Service</a>
+          <details class="faq">
+            <summary>
+              How do you handle conflicting reports?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              We distinguish direct observations from repeated claims, describe what the sources disagree on
+              and identify the evidence that would resolve the uncertainty. The briefing can leave a question
+              open.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>
+              When should a briefing be refreshed?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Set a review date around the decision it supports. For a supplier review, a disclosure by the
+              provider or a change in the services you use may justify an earlier update.
+            </p>
+          </details>
         </div>
       </section>
-      <section>
+      <section data-layout="worksheet" id="prepare">
         <div class="wrap">
-          <small>Illustrative deliverable</small>
-          <h2>Supplier risk briefing</h2>
-          <p>
-            A sector advisory names a supplier used by several teams. The affected product versions remain
-            unclear.
-          </p>
-          <div class="row">
-            <h3>What to document</h3>
-            <div>
-              Separate the public report from confirmed internal exposure. List the business units awaiting
-              supplier confirmation and assign an owner for the next update.
-            </div>
+          <small>Preparation</small>
+          <h2>Name the briefing audience</h2>
+          <p>Pick an upcoming procurement decision and identify who will read the assessment. Print your selections before reloading.</p>
+          <div class="checklist">
+            <label>
+              <input type="checkbox" />
+              Choose a business decision the briefing should support.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Identify priority regions, suppliers and services.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Describe the audience and its technical background.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Agree which changes warrant an urgent update.
+            </label>
+            <output aria-live="polite">0 of 4 ready</output>
           </div>
-          <div class="row">
-            <h3>Decision to close</h3>
-            <div>What decision can leadership make now and what evidence would change it?</div>
+          <div class="actions">
+            <a class="btn" href="../../contact/?topic=Threat%20Intelligence">Request a briefing</a>
+            <button class="btn outline" data-print>Print checklist</button>
           </div>
-          <a class="btn outline" href="../../industries/energy/">Open planning worksheet</a>
         </div>
       </section>
     </main>
@@ -345,6 +502,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>

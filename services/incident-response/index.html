@@ -4,6 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Incident Response and Digital Forensics | RDD Agency</title>
+<script>
+(() => {
+ const doc=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches || window.self!==window.top || document.visibilityState==='hidden')return;
+ let phase='intro';
+ try{
+
+  const prior=sessionStorage.getItem('rdd-intro');
+  const hop=JSON.parse(sessionStorage.getItem('rdd-hop')||'null');
+  sessionStorage.removeItem('rdd-hop');
+  if(hop && hop.to===location.href && Date.now()-hop.at<15000) phase='enter';
+  else if(prior)phase='quiet';
+ }catch{ if(document.referrer.startsWith(location.origin+'/'))phase='quiet'; }
+ if(phase==='quiet')return;
+ doc.dataset.gate=phase;
+ window.rddRescue=setTimeout(()=>{delete doc.dataset.gate},3200);
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/transition.css">
     <meta
       name="description"
       content="Contact RDD Agency for a suspected breach. Learn how responders coordinate containment, document evidence and plan recovery with system owners."
@@ -107,11 +126,29 @@
       }
     </script>
     <link rel="stylesheet" href="../../assets/css/style.css" />
-    <script defer src="../../assets/js/app.js"></script>
     <script defer src="../../assets/vendor/three.min.js"></script>
-    <script defer src="../../assets/js/scene.js"></script>
-  </head>
-  <body>
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/js/transition.js"></script>
+<script defer src="../../assets/js/app.js"></script>
+    
+    <script defer src="../../assets/js/studio.js"></script>
+<script defer src="../../assets/js/scene.js"></script>
+  <link rel="stylesheet" href="../../assets/css/depth.css"><script defer src="../../assets/vendor/ScrollTrigger.min.js"></script><script defer src="../../assets/js/objects.js"></script><script defer src="../../assets/js/depth.js"></script><link rel="stylesheet" href="../../assets/css/field.css">
+<script defer src="../../assets/js/field.js"></script>
+<noscript><style>.field figure{display:none}.field .wrap{display:block;max-width:760px}</style></noscript>
+<link rel="stylesheet" href="../../assets/css/orbit.css">
+<link rel="stylesheet" href="../../assets/css/journal.css">
+</head>
+  <body class="detail">
+<div id="rdd-gate" aria-hidden="true">
+ <div class="gate-lid north"></div><div class="gate-lid south"></div>
+ <div class="gate-badge">
+  <div class="gate-medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 44 44" aria-hidden="true"><path fill="#ff3039" stroke="none" d="M1 1h38v20Q38 34 20 43 1 33 1 20V12h7v8q0 8 12 15l4-3L12 12h14v6h-3l6 10q3-4 3-9V8H5Z"/></svg><canvas width="480" height="480"></canvas></div>
+  <div class="gate-type"><strong>RDD</strong> Agency</div>
+  <div class="gate-track"><i></i></div>
+ </div>
+</div>
+    <a href="#content" class="skip">Skip to content</a>
     <header>
       <div class="wrap bar">
         <a class="logo" href="../../">
@@ -147,6 +184,7 @@
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a class="mobileContact" href="../../contact/">Contact Us</a>
         </nav>
         <a class="urgent" href="../../services/incident-response/">
@@ -163,56 +201,64 @@
         </button>
       </div>
     </header>
-    <main>
+    <main id="content" class="response-desk" style="--ink:#ff8840">
       <section class="intro">
         <div class="wrap inner">
-          <div class="scene" data-shape="2">
-            <canvas
+          <div class="scene" data-model="crest" data-art="8" data-tone="ff8840" data-shape="shield">
+            <div class="reticle" aria-hidden="true"></div><canvas
               tabindex="0"
-              aria-label="Interactive 3D geometry. Drag or use arrow keys to rotate."
+              aria-label="Interactive 3D crest model. Drag or use arrow keys to rotate."
             ></canvas>
             <div class="controls">
               <span>Drag to rotate</span>
-              <button type="button">Pause rotation</button>
+              
             </div>
           </div>
-          <div class="lead">
+          <div class="lead"><div class="folio">Urgent assistance</div>
             <small>
               <a href="../../services/">All services</a>
-              / RDD Agency
+              / Incident coordination
             </small>
-            <h1>
-              Incident Response
-              <em>.</em>
-            </h1>
-            <p>Get help containing a suspected breach, preserving evidence and restoring operations.</p>
-            <div class="actions">
+            <h1>Incident response<em>.</em></h1>
+            <p>If systems are disrupted or access looks suspicious, use the urgent contact route. Start with the impact on people and services. Our responders can help organize the investigation and the return to operation.</p>
+            <div class="actions emergency">
               <a class="btn" href="mailto:ir@rddagency.com">Email ir@rddagency.com</a>
               <a class="btn outline" href="tel:+448001234567">Call +44 800 123 4567</a>
             </div>
           </div>
         </div>
       </section>
-      <section>
+      <div class="jump">
         <div class="wrap">
-          <small></small>
-          <h2>When to call us</h2>
+          <a href="#overview">Overview</a>
+          <a href="#scope">Scope</a>
+          <a href="#priorities">Planning</a>
+          <a href="#deliverables">Deliverables</a>
+          <a href="#sample">Example</a>
+          <a href="#questions">FAQs</a>
+          <a href="#prepare">Checklist</a>
+        </div>
+      </div>
+      <section data-layout="steps" id="overview">
+        <div class="wrap">
+          <small>Incident coordination</small>
+          <h2>When disruption needs a responder</h2>
           <p>
             You suspect unauthorized access, disruption or data loss and need a coordinated investigation.
           </p>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Scope</h3>
             <div>
               Connect your incident lead with our responders and agree on a secure communication channel.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Delivery</h3>
             <div>
               We reconstruct the timeline and coordinate containment decisions with your system owners.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Review</h3>
             <div>
               Validate recovery with service owners and document the decisions made during the incident.
@@ -220,25 +266,25 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="brief" id="scope">
         <div class="wrap">
-          <small>In detail</small>
-          <h2>Response priorities</h2>
-          <div class="row">
+          <small>Response plan</small>
+          <h2>Coordination during a live incident</h2>
+          <div class="row"><span class="marker" aria-hidden="true">01</span>
             <h3>Incident coordination</h3>
             <div>
               Name a decision maker, a technical lead and a communications owner. Establish who will keep the
               decision log and when the next update is due.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">02</span>
             <h3>Business impact</h3>
             <div>
               Identify services that customers or staff cannot use. Agree on restoration priorities with
               service owners and document dependencies between systems.
             </div>
           </div>
-          <div class="row">
+          <div class="row"><span class="marker" aria-hidden="true">03</span>
             <h3>Recovery acceptance</h3>
             <div>
               Define how owners will confirm that each service is working again. Track outstanding questions
@@ -247,23 +293,100 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-layout="report" id="priorities">
         <div class="wrap">
-          <h2>What you receive</h2>
+          <small>Planning</small>
+          <h2>Which decisions need attention first?</h2>
+          <div class="grid">
+            <article>
+              <h3>Current impact</h3>
+              <p>
+                Describe which business functions are unavailable, which locations are affected and what is
+                still working. Distinguish confirmed disruption from issues that are still being checked.
+              </p>
+            </article>
+            <article>
+              <h3>Decision authority</h3>
+              <p>
+                Name the incident lead and the person who can approve operational changes. Agree who can
+                communicate with affected business units and when the next update is due.
+              </p>
+            </article>
+            <article>
+              <h3>Return to service</h3>
+              <p>
+                Ask each service owner to define what restored operation means for their workflow. Record
+                partial recovery separately from final acceptance, including outstanding dependencies.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section data-layout="portfolio" id="deliverables">
+        <div class="wrap">
+          <small>Deliverables</small>
+          <h2>The recovery record</h2>
           <div class="grid">
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Incident timeline</h3>
+              <p>
+                A chronological record of confirmed events, estimates and decisions, marked with time zones so
+                teams can reconcile their accounts.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Forensic findings and evidence inventory</h3>
+              <p>
+                An inventory of reviewed material, its origin and the limits of the investigation. Open
+                questions remain visible alongside confirmed findings.
+              </p>
             </article>
             <article>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
               <h3>Recovery review and corrective actions</h3>
+              <p>
+                A handover showing service acceptance, outstanding risks and agreed improvement actions with
+                owners and review dates.
+              </p>
             </article>
           </div>
+        </div>
+      </section>
+      <div class="field" data-model="lock" id="story" style="--tone:#ff8840" data-form="shield" role="region" aria-labelledby="field-title">
+ <div class="wrap vista">
+ <figure aria-hidden="true"><canvas width="600" height="600"></canvas><figcaption>RDD / 08<output>01 / 03</output></figcaption></figure><div class="rail" aria-hidden="true"><i></i></div>
+ <div class="narration"><div class="serial">Incident coordination</div><h2 id="field-title">The first leadership update</h2><a class="bypass" href="#after-story">Skip visual story ↓</a>
+ <details open><summary><span>01</span>State what is known</summary><p>Give the time of the last reliable observation and describe what staff can still do. Distinguish an unavailable service from a confirmed loss of information.</p></details>
+<details><summary><span>02</span>Name the decision</summary><p>Explain which action needs approval and the consequence of waiting. A business owner may need to authorize a temporary service interruption while responders investigate.</p></details>
+<details><summary><span>03</span>Set the next update</summary><p>Choose a trusted communication channel and a time for the next briefing. Keep a record of decisions and owners so a change of shift does not reopen settled questions.</p></details>
+</div>
+ </div></div>
+<div id="after-story" tabindex="-1"></div>
+<section data-layout="evidence" id="sample">
+        <div class="wrap">
+          <small>Outstanding actions example</small>
+          <h2>Recovery handover</h2>
+          <p>A shared service has been restored, but two locations have yet to confirm normal operations.</p>
+          <div class="row">
+            <h3>Outstanding actions</h3>
+            <div>
+              Keep a separate status for each location. Record the service owner, time of last update and the
+              outstanding acceptance decision.
+            </div>
+          </div>
+          <div class="row">
+            <h3>Recovery approval</h3>
+            <div>Which locations still need confirmation and when will the next update be issued?</div>
+          </div>
+          <a class="btn outline" href="../../industries/healthcare/">Open planning worksheet</a>
+        </div>
+      </section>
+      <section data-layout="answers" id="questions">
+        <div class="wrap">
+          <small>Questions about incident coordination</small>
+          <h2>Urgent calls and confidentiality</h2>
           <details class="faq">
             <summary>
               What belongs in the first message?
@@ -288,29 +411,58 @@
               lead. Describe unknowns as unknowns.
             </p>
           </details>
+          <details class="faq">
+            <summary>
+              Can we call before we know the full extent?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Yes. Give a brief description of the disruption and a suitable callback method. The scope can
+              evolve as more information becomes available. Do not delay initial contact to finish a
+              checklist.
+            </p>
+          </details>
+          <details class="faq">
+            <summary>
+              What should the final review cover?
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <p>
+              Review the sequence of decisions, the evidence available at the time and any unresolved
+              questions. Assign each corrective action an owner and a date for checking progress.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section data-layout="worksheet" id="prepare">
+        <div class="wrap">
+          <small>Preparation</small>
+          <h2>Prepare a safe callback</h2>
+          <p>Use the urgent line first. Gather these details only if doing so will not delay help. Print your selections before reloading.</p>
+          <div class="checklist">
+            <label>
+              <input type="checkbox" />
+              Choose a safe callback method for the response lead.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Summarize the business impact without sharing sensitive records.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Identify affected locations and approximate start time.
+            </label>
+            <label>
+              <input type="checkbox" />
+              Name the person available to approve decisions.
+            </label>
+            <output aria-live="polite">0 of 4 ready</output>
+          </div>
           <div class="actions">
             <a class="btn" href="mailto:ir@rddagency.com">Email ir@rddagency.com</a>
             <a class="btn outline" href="tel:+448001234567">Call +44 800 123 4567</a>
+            <button class="btn outline" data-print>Print checklist</button>
           </div>
-        </div>
-      </section>
-      <section>
-        <div class="wrap">
-          <small>Illustrative deliverable</small>
-          <h2>Recovery handover</h2>
-          <p>A shared service has been restored, but two locations have yet to confirm normal operations.</p>
-          <div class="row">
-            <h3>What to document</h3>
-            <div>
-              Keep a separate status for each location. Record the service owner, time of last update and the
-              outstanding acceptance decision.
-            </div>
-          </div>
-          <div class="row">
-            <h3>Decision to close</h3>
-            <div>Which locations still need confirmation and when will the next update be issued?</div>
-          </div>
-          <a class="btn outline" href="../../industries/healthcare/">Open planning worksheet</a>
         </div>
       </section>
     </main>
@@ -350,6 +502,7 @@
           <a href="../../guides/">Planning Guides</a>
           <a href="../../our-approach/">Our Approach</a>
           <a href="../../about/">About Us</a>
+          <a href="../../blog/">Blog</a>
           <a href="../../industries/">Industries</a>
           <a href="../../case-studies/">Case Studies</a>
           <a href="../../pricing/">Pricing</a>
