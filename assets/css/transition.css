@@ -1,0 +1,139 @@
+#rdd-gate {
+  display: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    background: #060709;
+  }
+  html[data-gate] #rdd-gate {
+    --disc: clamp(160px, min(36svh, 60vw), 258px);
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    perspective: 1150px;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    contain: strict;
+    color: #fff;
+  }
+  #rdd-gate .gate-lid {
+    position: absolute;
+    inset-inline: -4%;
+    height: calc(50% + 1px);
+    background-color: #060709;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  #rdd-gate .north {
+    top: 0;
+    transform-origin: center top;
+    background: radial-gradient(ellipse 42% 78% at 50% 100%, #320912, #0d090e 58%, #060709);
+  }
+  #rdd-gate .south {
+    bottom: 0;
+    transform-origin: center bottom;
+    background: radial-gradient(ellipse 42% 78% at 50% 0%, #320912, #0d090e 58%, #060709);
+  }
+  #rdd-gate .gate-lid:after {
+    content: "";
+    height: 1px;
+    position: absolute;
+    inset-inline: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 6%,
+      #fc1d3755 34%,
+      #ff3a4799,
+      #fc1d3755 66%,
+      transparent 94%
+    );
+    opacity: 0.58;
+  }
+  #rdd-gate .north:after {
+    bottom: 1px;
+  }
+  #rdd-gate .south:after {
+    top: 0;
+  }
+  #rdd-gate .gate-badge {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+  #rdd-gate .gate-medallion {
+    width: var(--disc);
+    aspect-ratio: 1;
+    position: relative;
+  }
+  #rdd-gate canvas {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+  }
+  #rdd-gate svg {
+    position: absolute;
+    inset: 29%;
+    width: 42%;
+    height: 42%;
+    filter: drop-shadow(0 0 25px #ff1f3840);
+  }
+  #rdd-gate .gate-type {
+    font:
+      460 clamp(1.55rem, 4svh, 2.1rem) / 1.2 Inter,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.055em;
+    margin-top: 10px;
+    white-space: nowrap;
+  }
+  #rdd-gate .gate-type strong {
+    font-weight: 800;
+  }
+  #rdd-gate .gate-track {
+    width: 128px;
+    margin: 25px 0 0;
+    height: 2px;
+    border-radius: 8px;
+    background: #ffffff20;
+    overflow: hidden;
+  }
+  #rdd-gate .gate-track i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, #e80b2a, #ff7665);
+  }
+  html[data-gate="enter"] #rdd-gate,
+  html[data-gate="leave"] #rdd-gate {
+    --disc: clamp(130px, 24svh, 192px);
+  }
+  html:not([data-gate="intro"]) #rdd-gate :is(.gate-track, .gate-type) {
+    display: none;
+  }
+  html[data-gate="leave"] #rdd-gate .gate-lid:after,
+  html[data-gate="enter"] #rdd-gate .gate-lid:after {
+    opacity: 1;
+  }
+  html[data-gate="intro"] #rdd-gate .gate-lid:after {
+    opacity: 0;
+  }
+  @media (max-height: 380px) {
+    #rdd-gate .gate-medallion {
+      width: 120px;
+    }
+    #rdd-gate .gate-track {
+      margin-top: 12px;
+    }
+  }
+}

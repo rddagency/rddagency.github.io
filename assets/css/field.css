@@ -1,0 +1,156 @@
+.field {
+  border-top: 1px solid #29282c;
+  border-bottom: 1px solid #29282c;
+  background: radial-gradient(ellipse at 26% 55%, #240b12, transparent 50%), #08080b;
+  padding: clamp(48px, 7vw, 112px) 0;
+  position: relative;
+  isolation: isolate;
+}
+.field .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  position: relative;
+}
+.field figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  background:
+    linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: 10% 10%;
+  border: 1px solid #ffffff15;
+}
+.field figure:before,
+.field figure:after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: solid #ff6469;
+  border-width: 1px 0 0 1px;
+  top: -1px;
+  left: -1px;
+}
+.field figure:after {
+  top: auto;
+  left: auto;
+  bottom: -1px;
+  right: -1px;
+  transform: rotate(180deg);
+}
+.field canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+}
+.field figcaption {
+  position: absolute;
+  inset: auto 5% 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.field figcaption,
+.field .serial,
+.field summary span {
+  font:
+    500 0.72rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.11em;
+  color: #ff777c;
+  text-transform: uppercase;
+}
+.field figcaption output {
+  font: inherit;
+  margin: 0;
+  color: #eee;
+}
+.field h2 {
+  font-size: clamp(2rem, 3.7vw, 4rem);
+  letter-spacing: -0.052em;
+  line-height: 1.06;
+  text-wrap: balance;
+  margin: 18px 0 32px;
+}
+.field details {
+  border-top: 1px solid #ffffff21;
+}
+.field summary {
+  list-style: none;
+  gap: 15px;
+  padding: 19px 0;
+  font-size: clamp(1rem, 1.38vw, 1.28rem);
+  font-weight: 550;
+  letter-spacing: -0.024em;
+}
+.field summary:after {
+  content: "+";
+  margin-left: auto;
+  font-weight: 400;
+  color: #ff636b;
+}
+.field details[open] summary:after {
+  content: "−";
+}
+.field details p {
+  margin: 0 0 24px 33px;
+  color: #c1c1cc;
+  line-height: 1.7;
+  max-width: 55ch;
+}
+.field summary:focus-visible {
+  outline: 2px solid #ff626b;
+  outline-offset: 3px;
+}
+@media (max-width: 810px) {
+  .field .wrap {
+    grid-template-columns: 100%;
+    gap: 32px;
+  }
+  .field figure {
+    width: min(100%, 380px);
+    margin: auto;
+  }
+  .field details p {
+    margin-left: 0;
+  }
+  .field h2 {
+    margin-bottom: 20px;
+  }
+}
+@media print {
+  .field figure {
+    display: none;
+  }
+  .field .wrap {
+    display: block;
+  }
+  .field details p {
+    color: black;
+  }
+  .field {
+    background: white;
+    color: black;
+  }
+}
+.field .serial,
+.field summary span,
+.field figcaption {
+  color: var(--tone);
+}
+.field figure:before,
+.field figure:after {
+  border-color: var(--tone);
+}
+.field figure {
+  background-color: color-mix(in srgb, var(--tone) 3%, transparent);
+}
+@media print {
+  .field {
+    display: none;
+  }
+}
